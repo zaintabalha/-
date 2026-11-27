@@ -205,21 +205,7 @@
           />
         </div>
 
-        <div>
-          <label for="address" class="block text-sm font-bold text-stone-200 mb-2">
-            <i class="fa-solid fa-location-dot text-[#e5c17b] ml-1.5"></i>
-            عنوان المنزل (المنطقة / الحي) <span class="text-rose-400">*</span>
-          </label>
-          <input
-            type="text"
-            id="address"
-            name="address"
-            required
-            placeholder="مثال: المزة - جانب جامع الأكرم"
-            class="input-field w-full rounded-2xl px-4 py-3.5 text-white placeholder-stone-600 text-sm sm:text-base"
-          />
-        </div>
-
+        <!-- الدراسة أو العمل -->
         <div>
           <label for="studyOrWork" class="block text-sm font-bold text-stone-200 mb-2">
             <i class="fa-solid fa-briefcase text-[#c89d54] ml-1.5"></i>
@@ -246,50 +232,56 @@
           />
         </div>
 
-        <!-- قسم مهمتك في المسجد -->
+        <!-- ملتزم بدورة قرآن كريم (إلزامي: حلقته وأستاذه أو لست ملتزم بحلقة) -->
+        <div class="rounded-2xl border border-[#c89d54]/35 bg-stone-950/60 p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <label class="block text-sm font-extrabold text-[#f3d79b]">
+              <i class="fa-solid fa-book-quran text-[#c89d54] ml-1.5"></i>
+              دورة القرآن الكريم (الحلقة والأستاذ) <span class="text-rose-400">*</span>
+            </label>
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-stone-900 border border-stone-700 hover:border-[#c89d54]/50 text-xs font-bold text-stone-200 cursor-pointer select-none">
+              <input type="checkbox" id="notCommittedHalaqa" class="w-3.5 h-3.5 accent-[#c89d54] rounded cursor-pointer" />
+              <span>لست ملتزم بحلقة</span>
+            </label>
+          </div>
+
+          <div id="halaqaFields" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div>
+              <label for="halaqaName" class="block text-xs font-bold text-stone-300 mb-1">
+                اسم الحلقة <span class="text-rose-400">*</span>
+              </label>
+              <input
+                type="text"
+                id="halaqaName"
+                placeholder="مثال: حلقة الصحابة"
+                class="input-field w-full rounded-xl px-3.5 py-2.5 text-white placeholder-stone-600 text-sm"
+              />
+            </div>
+            <div>
+              <label for="ustadhName" class="block text-xs font-bold text-stone-300 mb-1">
+                اسم الأستاذ <span class="text-rose-400">*</span>
+              </label>
+              <input
+                type="text"
+                id="ustadhName"
+                placeholder="مثال: الشيخ أبو فلان (أو اكتب: لا يوجد أستاذ)"
+                class="input-field w-full rounded-xl px-3.5 py-2.5 text-white placeholder-stone-600 text-sm"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- قسم مهمتك في المسجد (اللجان ودوري في مسجد الروضة) -->
         <div class="rounded-2xl border border-[#c89d54]/30 bg-stone-950/60 p-4 sm:p-5 space-y-4">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <label class="block text-sm font-extrabold text-[#f3d79b]">
               <i class="fa-solid fa-mosque text-[#c89d54] ml-1.5"></i>
               مهمتك في المسجد <span class="text-rose-400">*</span>
             </label>
-            <span class="text-[11px] text-stone-400">اختر مهمة واحدة على الأقل (يمكن اختيار أكثر من واحدة)</span>
+            <span class="text-[11px] text-stone-400">اختر خياراً واحداً على الأقل من اللجان أو دوري في مسجد الروضة</span>
           </div>
 
-          <!-- 1) ملتزم بدورة القرآن الكريم -->
-          <div class="rounded-xl border border-stone-800 bg-stone-900/60 p-3.5 space-y-3">
-            <label class="flex items-center gap-2.5 cursor-pointer select-none">
-              <input type="checkbox" id="taskHalaqa" class="w-4 h-4 accent-[#c89d54] rounded cursor-pointer" />
-              <span class="text-sm font-bold text-white">ملتزم بدورة القرآن الكريم (حلقته وأستاذه)</span>
-            </label>
-
-            <div id="halaqaFields" class="hidden grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <div>
-                <label for="halaqaName" class="block text-xs font-bold text-stone-300 mb-1">
-                  اسم الحلقة <span class="text-rose-400">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="halaqaName"
-                  placeholder="مثال: حلقة الصحابة"
-                  class="input-field w-full rounded-xl px-3.5 py-2.5 text-white placeholder-stone-600 text-sm"
-                />
-              </div>
-              <div>
-                <label for="ustadhName" class="block text-xs font-bold text-stone-300 mb-1">
-                  اسم الأستاذ <span class="text-rose-400">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="ustadhName"
-                  placeholder="مثال: الشيخ أبو فلان"
-                  class="input-field w-full rounded-xl px-3.5 py-2.5 text-white placeholder-stone-600 text-sm"
-                />
-              </div>
-            </div>
-          </div>
-
-          <!-- 2) مساعد في لجنة أو أكثر + ما دورك في هذه اللجنة -->
+          <!-- 1) مساعد في لجنة أو أكثر + ما دورك في هذه اللجنة -->
           <div class="rounded-xl border border-stone-800 bg-stone-900/60 p-3.5 space-y-3">
             <label class="flex items-center gap-2.5 cursor-pointer select-none">
               <input type="checkbox" id="taskCommittees" class="w-4 h-4 accent-[#c89d54] rounded cursor-pointer" />
@@ -314,11 +306,11 @@
             </div>
           </div>
 
-          <!-- 3) دوره في مسجد الروضة (يكتبه بنفسه دون أمثلة جاهزة) -->
+          <!-- 2) دوري في مسجد الروضة -->
           <div class="rounded-xl border border-stone-800 bg-stone-900/60 p-3.5 space-y-2.5">
             <label class="flex items-center gap-2.5 cursor-pointer select-none">
               <input type="checkbox" id="taskRawdaRole" class="w-4 h-4 accent-[#c89d54] rounded cursor-pointer" />
-              <span class="text-sm font-bold text-white">دوره في مسجد الروضة</span>
+              <span class="text-sm font-bold text-white">دوري في مسجد الروضة</span>
             </label>
 
             <div id="rawdaRoleFields" class="hidden pt-1">
@@ -448,11 +440,11 @@
 
       <div class="glass-card rounded-2xl p-4 sm:p-5 border-r-4 border-r-[#9e7634]">
         <div class="flex items-center justify-between text-stone-400 text-xs sm:text-sm font-bold mb-1">
-          <span>أكثر منطقة حضوراً</span>
-          <i class="fa-solid fa-map-pin text-[#c89d54] text-base"></i>
+          <span>ملتزمي الحلقات</span>
+          <i class="fa-solid fa-book-quran text-[#c89d54] text-base"></i>
         </div>
-        <div id="kpiTopArea" class="text-lg sm:text-xl font-black text-white mt-1 truncate">-</div>
-        <div id="kpiTopAreaSub" class="text-[11px] text-[#d6b984] mt-1">حسب عنوان السكن</div>
+        <div id="kpiHalaqa" class="text-lg sm:text-xl font-black text-white mt-1">0</div>
+        <div id="kpiHalaqaSub" class="text-[11px] text-[#d6b984] mt-1">مسجلين في دورات القرآن</div>
       </div>
     </div>
 
@@ -470,7 +462,7 @@
       <div class="glass-card rounded-3xl p-5">
         <h3 class="text-base font-extrabold text-white mb-4 flex items-center gap-2">
           <i class="fa-solid fa-chart-bar text-[#e5c17b]"></i>
-          <span>أكثر المناطق السكنية تسجيلاً</span>
+          <span>توزيع المهام في المسجد</span>
         </h3>
         <div class="relative h-64 w-full">
           <canvas id="areaChart"></canvas>
@@ -516,7 +508,6 @@
               <th class="py-3.5 px-4 font-bold">الاسم</th>
               <th class="py-3.5 px-4 font-bold">الكنية</th>
               <th class="py-3.5 px-4 font-bold">رقم الهاتف</th>
-              <th class="py-3.5 px-4 font-bold">عنوان المنزل</th>
               <th class="py-3.5 px-4 font-bold">الدراسة / العمل</th>
               <th class="py-3.5 px-4 font-bold">حلقته وأستاذه</th>
               <th class="py-3.5 px-4 font-bold">اللجان المساعد فيها</th>
@@ -527,7 +518,7 @@
           </thead>
           <tbody id="membersTableBody" class="divide-y divide-stone-800/70 text-xs sm:text-sm">
             <tr>
-              <td colspan="11" class="py-10 text-center text-stone-400">
+              <td colspan="10" class="py-10 text-center text-stone-400">
                 <i class="fa-solid fa-spinner fa-spin text-[#c89d54] text-xl ml-2"></i>
                 جاري تحميل البيانات...
               </td>
@@ -687,13 +678,6 @@
             <input type="text" id="editPhone" required dir="ltr" class="input-field w-full rounded-xl px-3.5 py-2.5 text-white text-right text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-stone-300 mb-1">عنوان المنزل</label>
-            <input type="text" id="editAddress" required class="input-field w-full rounded-xl px-3.5 py-2.5 text-white text-sm" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
             <label class="block text-xs font-bold text-stone-300 mb-1">التصنيف</label>
             <select id="editCategory" class="input-field w-full rounded-xl px-3.5 py-2.5 text-white text-sm">
               <option value="طالب">طالب</option>
@@ -701,20 +685,30 @@
               <option value="طالب ويعمل">دراسة وعمل</option>
             </select>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-stone-300 mb-1">الدراسة / العمل</label>
-            <input type="text" id="editStudyOrWork" required class="input-field w-full rounded-xl px-3.5 py-2.5 text-white text-sm" />
-          </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-stone-300 mb-1">اسم الحلقة</label>
-            <input type="text" id="editHalaqaName" class="input-field w-full rounded-xl px-3.5 py-2.5 text-white text-sm" />
+        <div>
+          <label class="block text-xs font-bold text-stone-300 mb-1">الدراسة / العمل</label>
+          <input type="text" id="editStudyOrWork" required class="input-field w-full rounded-xl px-3.5 py-2.5 text-white text-sm" />
+        </div>
+
+        <div class="rounded-xl border border-stone-800 bg-stone-950/50 p-3 space-y-2.5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="text-xs font-bold text-[#e5c17b]">دورة القرآن الكريم</span>
+            <label class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-300 cursor-pointer">
+              <input type="checkbox" id="editNotCommittedHalaqa" class="w-3.5 h-3.5 accent-[#c89d54]" />
+              <span>لست ملتزم بحلقة</span>
+            </label>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-stone-300 mb-1">اسم الأستاذ</label>
-            <input type="text" id="editUstadhName" class="input-field w-full rounded-xl px-3.5 py-2.5 text-white text-sm" />
+          <div id="editHalaqaInputsRow" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-300 mb-1">اسم الحلقة</label>
+              <input type="text" id="editHalaqaName" class="input-field w-full rounded-xl px-3.5 py-2.5 text-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-300 mb-1">اسم الأستاذ</label>
+              <input type="text" id="editUstadhName" class="input-field w-full rounded-xl px-3.5 py-2.5 text-white text-sm" />
+            </div>
           </div>
         </div>
 
@@ -900,14 +894,25 @@
 
     loadCommittees();
 
-    const taskHalaqa = document.getElementById("taskHalaqa");
+    const notCommittedHalaqa = document.getElementById("notCommittedHalaqa");
     const taskCommittees = document.getElementById("taskCommittees");
     const taskRawdaRole = document.getElementById("taskRawdaRole");
 
-    taskHalaqa.addEventListener("change", () => {
-      document.getElementById("halaqaFields").classList.toggle("hidden", !taskHalaqa.checked);
-      document.getElementById("halaqaFields").classList.toggle("grid", taskHalaqa.checked);
-    });
+    function syncNotCommittedHalaqa() {
+      const disabled = notCommittedHalaqa.checked;
+      const halaqaNameEl = document.getElementById("halaqaName");
+      const ustadhNameEl = document.getElementById("ustadhName");
+      halaqaNameEl.disabled = disabled;
+      ustadhNameEl.disabled = disabled;
+      halaqaNameEl.classList.toggle("opacity-50", disabled);
+      ustadhNameEl.classList.toggle("opacity-50", disabled);
+      if (disabled) {
+        halaqaNameEl.value = "";
+        ustadhNameEl.value = "";
+      }
+    }
+
+    notCommittedHalaqa.addEventListener("change", syncNotCommittedHalaqa);
 
     taskCommittees.addEventListener("change", () => {
       document.getElementById("committeesFields").classList.toggle("hidden", !taskCommittees.checked);
@@ -1012,11 +1017,11 @@
       const fullName = document.getElementById("fullName").value.trim();
       const kunya = document.getElementById("kunya").value.trim();
       const phone = document.getElementById("phone").value.trim();
-      const address = document.getElementById("address").value.trim();
       const studyOrWork = document.getElementById("studyOrWork").value.trim();
 
-      const halaqaName = taskHalaqa.checked ? document.getElementById("halaqaName").value.trim() : "";
-      const ustadhName = taskHalaqa.checked ? document.getElementById("ustadhName").value.trim() : "";
+      const isNotCommittedHalaqa = notCommittedHalaqa.checked;
+      const halaqaName = isNotCommittedHalaqa ? "" : document.getElementById("halaqaName").value.trim();
+      const ustadhName = isNotCommittedHalaqa ? "" : document.getElementById("ustadhName").value.trim();
 
       const selectedCommittees = taskCommittees.checked
         ? Array.from(document.querySelectorAll('input[name="formCommittee"]:checked')).map((el) => el.value)
@@ -1027,7 +1032,7 @@
 
       const rawdaRole = taskRawdaRole.checked ? document.getElementById("rawdaRoleInput").value.trim() : "";
 
-      if (!fullName || !kunya || !phone || !address || !studyOrWork) {
+      if (!fullName || !kunya || !phone || !studyOrWork) {
         showToast("يرجى تعبئة جميع الحقول المطلوبة قبل الإرسال.", "error");
         return;
       }
@@ -1037,17 +1042,16 @@
         return;
       }
 
-      const hasHalaqa = taskHalaqa.checked && (halaqaName || ustadhName);
-      const hasCommittees = taskCommittees.checked && selectedCommittees.length > 0;
-      const hasRawdaRole = taskRawdaRole.checked && Boolean(rawdaRole);
-
-      if (!hasHalaqa && !hasCommittees && !hasRawdaRole) {
-        showToast("يرجى اختيار مهمة واحدة على الأقل في المسجد وتعبئة تفاصيلها.", "error");
+      if (!isNotCommittedHalaqa && (!halaqaName || !ustadhName)) {
+        showToast("يرجى إدخال اسم الحلقة واسم الأستاذ، أو تحديد خيار (لست ملتزم بحلقة).", "error");
         return;
       }
 
-      if (taskHalaqa.checked && (!halaqaName || !ustadhName)) {
-        showToast("يرجى إدخال اسم الحلقة واسم الأستاذ.", "error");
+      const hasCommittees = taskCommittees.checked && selectedCommittees.length > 0;
+      const hasRawdaRole = taskRawdaRole.checked && Boolean(rawdaRole);
+
+      if (!hasCommittees && !hasRawdaRole) {
+        showToast("يرجى اختيار خيار واحد على الأقل في مهمتك في المسجد (اللجان أو دوري في مسجد الروضة).", "error");
         return;
       }
 
@@ -1066,9 +1070,9 @@
           fullName,
           kunya,
           phone,
-          address,
           category: selectedCategory,
           studyOrWork,
+          notCommittedHalaqa: isNotCommittedHalaqa,
           halaqaName,
           ustadhName,
           committees: selectedCommittees,
@@ -1094,11 +1098,10 @@
 
     document.getElementById("registerAnotherBtn").addEventListener("click", () => {
       registrationForm.reset();
-      taskHalaqa.checked = false;
+      notCommittedHalaqa.checked = false;
+      syncNotCommittedHalaqa();
       taskCommittees.checked = false;
       taskRawdaRole.checked = false;
-      document.getElementById("halaqaFields").classList.add("hidden");
-      document.getElementById("halaqaFields").classList.remove("grid");
       document.getElementById("committeesFields").classList.add("hidden");
       document.getElementById("committeeRoleBox").classList.add("hidden");
       document.getElementById("rawdaRoleFields").classList.add("hidden");
@@ -1243,7 +1246,7 @@
       const tbody = document.getElementById("membersTableBody");
       tbody.innerHTML = `
         <tr>
-          <td colspan="11" class="py-10 text-center text-stone-400">
+          <td colspan="10" class="py-10 text-center text-stone-400">
             <i class="fa-solid fa-spinner fa-spin text-[#c89d54] text-xl ml-2"></i>
             جاري تحميل البيانات من Firebase...
           </td>
@@ -1265,9 +1268,9 @@
             fullName: data.fullName || "",
             kunya: data.kunya || "",
             phone: data.phone || "",
-            address: data.address || "",
             category: data.category || "غير محدد",
             studyOrWork: data.studyOrWork || "",
+            notCommittedHalaqa: Boolean(data.notCommittedHalaqa),
             halaqaName: data.halaqaName || "",
             ustadhName: data.ustadhName || "",
             committees: Array.isArray(data.committees) ? data.committees : [],
@@ -1283,7 +1286,7 @@
         console.error("Load Members Error:", error);
         tbody.innerHTML = `
           <tr>
-            <td colspan="11" class="py-10 text-center text-rose-400 font-bold">
+            <td colspan="10" class="py-10 text-center text-rose-400 font-bold">
               تعذر جلب البيانات! تأكد من صلاحيات Firestore Rules.
             </td>
           </tr>`;
@@ -1308,33 +1311,27 @@
       let students = 0;
       let workers = 0;
       let both = 0;
+      let halaqaCount = 0;
+      let committeesCount = 0;
+      let rawdaCount = 0;
 
       allMembers.forEach((m) => {
         if (m.category === "طالب") students++;
         else if (m.category === "طالب ويعمل") both++;
         else workers++;
+
+        if (!m.notCommittedHalaqa && (m.halaqaName || m.ustadhName)) halaqaCount++;
+        if (m.committees && m.committees.length > 0) committeesCount++;
+        if (m.rawdaRole) rawdaCount++;
       });
 
       const studentPercent = total > 0 ? Math.round(((students + both) / total) * 100) : 0;
       document.getElementById("kpiStudents").textContent = `${studentPercent}%`;
       document.getElementById("kpiStudentsSub").textContent = `${students} طالب • ${workers} عمل • ${both} مشترك`;
 
-      const areaCounts = {};
-      allMembers.forEach((m) => {
-        const cleanArea = (m.address.split("-")[0] || m.address).trim();
-        if (cleanArea) {
-          areaCounts[cleanArea] = (areaCounts[cleanArea] || 0) + 1;
-        }
-      });
-
-      const sortedAreas = Object.entries(areaCounts).sort((a, b) => b[1] - a[1]);
-      if (sortedAreas.length > 0) {
-        document.getElementById("kpiTopArea").textContent = sortedAreas[0][0];
-        document.getElementById("kpiTopAreaSub").textContent = `${sortedAreas[0][1]} مسجلين من هذه المنطقة`;
-      } else {
-        document.getElementById("kpiTopArea").textContent = "-";
-        document.getElementById("kpiTopAreaSub").textContent = "لا توجد بيانات بعد";
-      }
+      document.getElementById("kpiHalaqa").textContent = halaqaCount;
+      document.getElementById("kpiHalaqaSub").textContent =
+        total > 0 ? `${Math.round((halaqaCount / total) * 100)}% من المسجلين` : "0% من المسجلين";
 
       const ctxCat = document.getElementById("categoryChart").getContext("2d");
       if (categoryChartInstance) categoryChartInstance.destroy();
@@ -1361,16 +1358,15 @@
         }
       });
 
-      const top6Areas = sortedAreas.slice(0, 6);
       const ctxArea = document.getElementById("areaChart").getContext("2d");
       if (areaChartInstance) areaChartInstance.destroy();
       areaChartInstance = new Chart(ctxArea, {
         type: "bar",
         data: {
-          labels: top6Areas.map((item) => item[0]),
+          labels: ["دورات القرآن", "اللجان", "مسجد الروضة"],
           datasets: [{
-            label: "عدد المسجلين",
-            data: top6Areas.map((item) => item[1]),
+            label: "عدد المشاركين",
+            data: [halaqaCount, committeesCount, rawdaCount],
             backgroundColor: "rgba(200, 157, 84, 0.78)",
             borderColor: "#e5c17b",
             borderWidth: 1,
@@ -1416,7 +1412,6 @@
           m.fullName.toLowerCase().includes(term) ||
           m.kunya.toLowerCase().includes(term) ||
           m.phone.toLowerCase().includes(term) ||
-          m.address.toLowerCase().includes(term) ||
           m.studyOrWork.toLowerCase().includes(term) ||
           m.halaqaName.toLowerCase().includes(term) ||
           m.ustadhName.toLowerCase().includes(term) ||
@@ -1440,6 +1435,7 @@
     }
 
     function formatHalaqaText(m) {
+      if (m.notCommittedHalaqa) return "لست ملتزم بحلقة";
       if (!m.halaqaName && !m.ustadhName) return "—";
       return `${m.halaqaName || "—"} (${m.ustadhName || "—"})`;
     }
@@ -1450,7 +1446,7 @@
       if (filteredMembers.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="11" class="py-10 text-center text-stone-400">
+            <td colspan="10" class="py-10 text-center text-stone-400">
               لا توجد نتائج مطابقة للبحث الحالي.
             </td>
           </tr>`;
@@ -1476,7 +1472,6 @@
                   <span>${escapeHtml(m.phone)}</span>
                 </a>
               </td>
-              <td class="py-3.5 px-4 text-stone-300">${escapeHtml(m.address)}</td>
               <td class="py-3.5 px-4">
                 <span class="inline-block text-[11px] px-2 py-0.5 rounded-md bg-stone-900 text-[#e5c17b] border border-[#c89d54]/30 ml-1.5 font-bold">${escapeHtml(m.category)}</span>
                 <span class="text-stone-200">${escapeHtml(m.studyOrWork)}</span>
@@ -1526,6 +1521,24 @@
     }
 
     const editMemberModal = document.getElementById("editMemberModal");
+    const editNotCommittedHalaqa = document.getElementById("editNotCommittedHalaqa");
+
+    function syncEditNotCommittedHalaqa() {
+      const disabled = editNotCommittedHalaqa.checked;
+      const hEl = document.getElementById("editHalaqaName");
+      const uEl = document.getElementById("editUstadhName");
+      hEl.disabled = disabled;
+      uEl.disabled = disabled;
+      hEl.classList.toggle("opacity-50", disabled);
+      uEl.classList.toggle("opacity-50", disabled);
+      if (disabled) {
+        hEl.value = "";
+        uEl.value = "";
+      }
+    }
+
+    editNotCommittedHalaqa.addEventListener("change", syncEditNotCommittedHalaqa);
+
     document.getElementById("closeEditModalBtn").addEventListener("click", () => {
       editMemberModal.classList.add("hidden");
     });
@@ -1538,11 +1551,12 @@
       document.getElementById("editFullName").value = member.fullName;
       document.getElementById("editKunya").value = member.kunya;
       document.getElementById("editPhone").value = member.phone;
-      document.getElementById("editAddress").value = member.address;
       document.getElementById("editCategory").value = member.category;
       document.getElementById("editStudyOrWork").value = member.studyOrWork;
+      editNotCommittedHalaqa.checked = Boolean(member.notCommittedHalaqa);
       document.getElementById("editHalaqaName").value = member.halaqaName;
       document.getElementById("editUstadhName").value = member.ustadhName;
+      syncEditNotCommittedHalaqa();
       document.getElementById("editCommitteeRole").value = member.committeeRole || "";
       document.getElementById("editRawdaRole").value = member.rawdaRole;
 
@@ -1568,6 +1582,15 @@
       e.preventDefault();
       const id = document.getElementById("editMemberId").value;
       const saveBtn = document.getElementById("saveEditMemberBtn");
+      const isNotCommitted = editNotCommittedHalaqa.checked;
+      const halaqaVal = isNotCommitted ? "" : document.getElementById("editHalaqaName").value.trim();
+      const ustadhVal = isNotCommitted ? "" : document.getElementById("editUstadhName").value.trim();
+
+      if (!isNotCommitted && (!halaqaVal || !ustadhVal)) {
+        showToast("يرجى إدخال اسم الحلقة واسم الأستاذ أو تحديد (لست ملتزم بحلقة).", "error");
+        return;
+      }
+
       saveBtn.disabled = true;
       saveBtn.textContent = "جاري الحفظ...";
 
@@ -1575,11 +1598,11 @@
         fullName: document.getElementById("editFullName").value.trim(),
         kunya: document.getElementById("editKunya").value.trim(),
         phone: document.getElementById("editPhone").value.trim(),
-        address: document.getElementById("editAddress").value.trim(),
         category: document.getElementById("editCategory").value,
         studyOrWork: document.getElementById("editStudyOrWork").value.trim(),
-        halaqaName: document.getElementById("editHalaqaName").value.trim(),
-        ustadhName: document.getElementById("editUstadhName").value.trim(),
+        notCommittedHalaqa: isNotCommitted,
+        halaqaName: halaqaVal,
+        ustadhName: ustadhVal,
         committees: Array.from(document.querySelectorAll('input[name="editCommittee"]:checked')).map((el) => el.value),
         committeeRole: document.getElementById("editCommitteeRole").value.trim(),
         rawdaRole: document.getElementById("editRawdaRole").value.trim()
@@ -1647,7 +1670,6 @@
         "الاسم": m.fullName,
         "الكنية (أبو فلان)": m.kunya,
         "رقم الهاتف": m.phone,
-        "عنوان المنزل": m.address,
         "التصنيف": m.category,
         "الدراسة أو العمل": m.studyOrWork,
         "حلقته وأستاذه": formatHalaqaText(m),
@@ -1660,8 +1682,8 @@
       const worksheet = XLSX.utils.json_to_sheet(rows);
       worksheet["!cols"] = [
         { wch: 7 }, { wch: 22 }, { wch: 18 }, { wch: 16 },
-        { wch: 28 }, { wch: 14 }, { wch: 28 }, { wch: 26 },
-        { wch: 28 }, { wch: 24 }, { wch: 24 }, { wch: 16 }
+        { wch: 14 }, { wch: 28 }, { wch: 26 }, { wch: 28 },
+        { wch: 24 }, { wch: 24 }, { wch: 16 }
       ];
 
       const workbook = XLSX.utils.book_new();
@@ -1697,7 +1719,6 @@
             <td style="padding: 8px; font-weight: 700;">${escapeHtml(m.fullName)}</td>
             <td style="padding: 8px; color: #b45309; font-weight: 700;">${escapeHtml(m.kunya)}</td>
             <td style="padding: 8px; direction: ltr; text-align: right;">${escapeHtml(m.phone)}</td>
-            <td style="padding: 8px;">${escapeHtml(m.address)}</td>
             <td style="padding: 8px;">(${escapeHtml(m.category)}) ${escapeHtml(m.studyOrWork)}</td>
             <td style="padding: 8px;">${escapeHtml(formatHalaqaText(m))}</td>
             <td style="padding: 8px;">${escapeHtml(m.committees.join("، ") || "—")} ${m.committeeRole ? `(${escapeHtml(m.committeeRole)})` : ""}</td>
@@ -1727,7 +1748,6 @@
               <th style="padding: 9px;">الاسم</th>
               <th style="padding: 9px;">الكنية</th>
               <th style="padding: 9px;">رقم الهاتف</th>
-              <th style="padding: 9px;">عنوان المنزل</th>
               <th style="padding: 9px;">الدراسة / العمل</th>
               <th style="padding: 9px;">حلقته وأستاذه</th>
               <th style="padding: 9px;">اللجان</th>
