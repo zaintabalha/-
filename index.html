@@ -4,1251 +4,1564 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>إحصائيات رجل بألف | بوابة التسجيل والإدارة</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- الخطوط العربية الحديثة (Cairo & Tajawal) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- مكتبة Tailwind CSS للتصميم المتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- مكتبة الأيقونات Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- مكتبة الرسوم البيانية Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- مكتبة تصدير Excel (SheetJS) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- مكتبة تصدير PDF مع دعم كامل للغة العربية (html2pdf) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#050505',
+              card: '#0c0c0e',
+              surface: '#141418',
+              gold: '#c89d54',
+              goldLight: '#e5c17b',
+              goldDark: '#9e7634',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    * { font-family: 'Cairo', sans-serif; }
     body {
-      background-color: #0b0b0c;
-      color: #f5f5f5;
-      min-height: 100vh;
+      font-family: 'Cairo', sans-serif;
+      background-color: #050505;
+      color: #f5f5f4;
+      overflow-x: hidden;
     }
-    .gold-gradient {
-      background: linear-gradient(135deg, #f3d078 0%, #d4af37 50%, #9e7b1b 100%);
+
+    /* خلفية فاخرة مستوحاة من اللوجو الأسود والذهبي البرونزي */
+    .hero-pattern {
+      background-color: #050505;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(200, 157, 84, 0.16), transparent 46%),
+        radial-gradient(circle at 88% 85%, rgba(158, 118, 52, 0.10), transparent 42%),
+        linear-gradient(180deg, #050505 0%, #0a0a0c 55%, #050505 100%);
     }
-    .gold-text {
-      background: linear-gradient(135deg, #fae39c 0%, #d4af37 55%, #b38b22 100%);
+
+    .glass-card {
+      background: rgba(14, 14, 17, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(200, 157, 84, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f3d79b 0%, #c89d54 50%, #9e7634 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .card-dark {
-      background: #141417;
-      border: 1px solid rgba(212, 175, 55, 0.22);
+
+    .gold-gradient-btn {
+      background: linear-gradient(135deg, #d8b068 0%, #b5883e 100%);
+      color: #09090b;
     }
-    .input-dark {
-      background: #1c1c21;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      transition: border-color 0.2s, box-shadow 0.2s;
+
+    .gold-gradient-btn:hover {
+      background: linear-gradient(135deg, #e5c17b 0%, #c89d54 100%);
     }
-    .input-dark:focus {
+
+    .input-field {
+      background-color: rgba(8, 8, 10, 0.95);
+      border: 1px solid rgba(200, 157, 84, 0.22);
+      transition: all 0.25s ease;
+    }
+
+    .input-field:focus {
       outline: none;
-      border-color: #d4af37;
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+      border-color: #c89d54;
+      box-shadow: 0 0 0 3px rgba(200, 157, 84, 0.18);
+    }
+
+    /* تخصيص شريط التمرير */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070709;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3f321d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c89d54;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+<body class="hero-pattern min-h-screen flex flex-col justify-between selection:bg-[#c89d54] selection:text-black">
 
-  <!-- شريط إشعارات مخصص بديل عن alert -->
-  <div id="toast-container" class="fixed top-4 left-4 right-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <!-- إشعار عائم (Toast Notification) -->
+  <div id="toastContainer" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
 
-  <!-- الواجهة العامة: نموذج التسجيل -->
-  <main id="public-view" class="max-w-2xl mx-auto px-4 py-8 sm:py-12">
-    <!-- الهيدر والشعار -->
+  <!-- ========================================================= -->
+  <!-- 1. واجهة التسجيل العامة (Public Registration View)          -->
+  <!-- ========================================================= -->
+  <main id="publicView" class="w-full max-w-2xl mx-auto px-4 pt-7 pb-12 sm:pt-10">
+
+    <!-- الترويسة والشعار المطابق لهوية 1=1000 -->
     <header class="text-center mb-8">
-      <div class="inline-flex items-center justify-center w-24 h-24 rounded-2xl card-dark p-2 mb-4 shadow-lg overflow-hidden">
+      <!-- إطار الشعار الفاخر بالأسود والذهبي -->
+      <div class="relative inline-flex items-center justify-center w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-[#050505] p-1.5 shadow-[0_0_40px_rgba(200,157,84,0.22)] border-2 border-[#c89d54]/60 mb-5 overflow-hidden">
         <img
-          id="site-logo"
-          src="https://placehold.co/160x160/141417/d4af37?text=1000+1"
-          onerror="this.onerror=null;this.src='https://placehold.co/160x160/141417/d4af37?text=1000+1';"
-          alt="شعار المبادرة"
-          class="w-full h-full object-contain rounded-xl"
+          id="brandLogoImg"
+          src="logo.png"
+          alt="شعار رجل بألف 1=1000"
+          class="w-full h-full object-contain rounded-2xl bg-[#050505]"
+          onerror="this.style.display='none'; document.getElementById('defaultLogoSvg').style.display='flex';"
         />
+        <!-- شعار SVG مصمم خصيصاً ليطابق درع 1=1000 والجبال والبيت الشعري -->
+        <div id="defaultLogoSvg" style="display:none;" class="w-full h-full rounded-2xl bg-[#050505] flex-col items-center justify-center text-center p-2">
+          <svg class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="shieldGold" x1="25" y1="15" x2="175" y2="185" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F3D79B"/>
+                <stop offset="50%" stop-color="#C89D54"/>
+                <stop offset="100%" stop-color="#8C6426"/>
+              </linearGradient>
+            </defs>
+            <!-- درع اللوجو -->
+            <path d="M100 14L162 38V92C162 138 135 171 100 185C65 171 38 138 38 92V38L100 14Z" fill="#09090B" stroke="url(#shieldGold)" stroke-width="5"/>
+            <!-- قمم الجبال -->
+            <path d="M52 108L82 64L102 88L124 54L148 108H52Z" fill="#1C1917" stroke="#57534E" stroke-width="1.5"/>
+            <path d="M72 108L100 68L128 108H72Z" fill="#292524"/>
+            <!-- رقم 1=1000 بالذهبي -->
+            <text x="100" y="136" text-anchor="middle" fill="url(#shieldGold)" font-family="Cairo, sans-serif" font-weight="900" font-size="30" letter-spacing="1">1=1000</text>
+            <!-- شعار رجل بألف -->
+            <text x="100" y="156" text-anchor="middle" fill="#D6C3A3" font-family="Cairo, sans-serif" font-weight="700" font-size="11">رَجُلٌ بِأَلْف</text>
+          </svg>
+        </div>
       </div>
-      <div class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-300 border border-amber-500/25 mb-2">
-        1 + 1000 | بوابة التسجيل والإحصاء
+
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#c89d54]/10 border border-[#c89d54]/35 text-[#e5c17b] text-xs font-bold mb-3">
+        <span class="w-2 h-2 rounded-full bg-[#c89d54] animate-pulse"></span>
+        <span>1 = 1000 | بوابة التسجيل والإحصاء</span>
       </div>
-      <h1 class="text-2xl sm:text-3xl font-extrabold gold-text mb-2">إحصائيات رجل بألف</h1>
-      <p class="text-sm text-zinc-400">«وإذا كانت النفوس كباراً... تعبت في مرادها الأجسام»</p>
-      <p class="text-xs text-zinc-500 mt-1">سجل بياناتك بدقة للانضمام إلى قاعدة بيانات الشباب</p>
+
+      <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight">
+        إحصائيات <span class="gold-gradient-text">رجل بألف</span>
+      </h1>
+
+      <!-- بيت الشعر الموجود في الشعار -->
+      <p class="text-[#d6b984] font-bold text-sm sm:text-base mt-2.5 tracking-wide">
+        «وَإِذَا كَانَتِ النُّفُوسُ كِبَاراً... تَعِبَتْ فِي مُرَادِهَا الأَجْسَامُ»
+      </p>
+      <p class="text-stone-400 text-xs sm:text-sm mt-1.5 max-w-md mx-auto">
+        سجّل بياناتك بدقة للانضمام إلى قاعدة بيانات الشباب
+      </p>
     </header>
 
-    <!-- بطاقة النموذج -->
-    <section class="card-dark rounded-2xl p-5 sm:p-7 shadow-2xl">
-      <form id="registration-form" class="space-y-5" novalidate>
-        <!-- الاسم والكنية -->
+    <!-- بطاقة نموذج التسجيل -->
+    <section id="formCard" class="glass-card rounded-3xl p-6 sm:p-8">
+      <form id="registrationForm" class="space-y-5" novalidate>
+
+        <!-- الاسم والكنية في صف واحد على الشاشات المتوسطة -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label for="full-name" class="block text-sm font-bold text-zinc-200 mb-1.5">
-              الاسم <span class="text-amber-400">*</span>
+            <label for="fullName" class="block text-sm font-bold text-stone-200 mb-2">
+              <i class="fa-solid fa-user text-[#c89d54] ml-1.5"></i>
+              الاسم <span class="text-rose-400">*</span>
             </label>
             <input
-              id="full-name"
               type="text"
+              id="fullName"
+              name="fullName"
               required
-              placeholder="مثال: محمد زين طباخة"
-              class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm"
+              placeholder="مثال: محمد أحمد"
+              class="input-field w-full rounded-2xl px-4 py-3.5 text-white placeholder-stone-600 text-sm sm:text-base"
             />
           </div>
+
           <div>
-            <label for="nickname" class="block text-sm font-bold text-zinc-200 mb-1.5">
-              الكنية (أو من؟) <span class="text-amber-400">*</span>
+            <label for="kunya" class="block text-sm font-bold text-stone-200 mb-2">
+              <i class="fa-solid fa-crown text-[#e5c17b] ml-1.5"></i>
+              الكنية (أبو فلان) <span class="text-rose-400">*</span>
             </label>
             <input
-              id="nickname"
               type="text"
+              id="kunya"
+              name="kunya"
               required
-              placeholder="مثال: أبو طارق"
-              class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm"
+              placeholder="مثال: أبو عمر"
+              class="input-field w-full rounded-2xl px-4 py-3.5 text-white placeholder-stone-600 text-sm sm:text-base"
             />
           </div>
         </div>
 
-        <!-- رقم الهاتف والعنوان -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="phone" class="block text-sm font-bold text-zinc-200 mb-1.5">
-              رقم الهاتف / الواتساب <span class="text-amber-400">*</span>
-            </label>
-            <input
-              id="phone"
-              type="tel"
-              required
-              placeholder="09xxxxxxxx"
-              class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm text-left"
-              dir="ltr"
-            />
-          </div>
-          <div>
-            <label for="address" class="block text-sm font-bold text-zinc-200 mb-1.5">
-              عنوان السكن (المنطقة / الحي) <span class="text-amber-400">*</span>
-            </label>
-            <input
-              id="address"
-              type="text"
-              required
-              placeholder="مثال: المزة - جانب جامع الأكرم"
-              class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm"
-            />
-          </div>
+        <!-- رقم الهاتف -->
+        <div>
+          <label for="phone" class="block text-sm font-bold text-stone-200 mb-2">
+            <i class="fa-solid fa-phone-flip text-[#c89d54] ml-1.5"></i>
+            رقم الهاتف (واتساب) <span class="text-rose-400">*</span>
+          </label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            dir="ltr"
+            required
+            placeholder="09xxxxxxxx"
+            class="input-field w-full rounded-2xl px-4 py-3.5 text-white placeholder-stone-600 text-right text-sm sm:text-base"
+          />
+        </div>
+
+        <!-- عنوان المنزل -->
+        <div>
+          <label for="address" class="block text-sm font-bold text-stone-200 mb-2">
+            <i class="fa-solid fa-location-dot text-[#e5c17b] ml-1.5"></i>
+            عنوان المنزل (المنطقة / الحي) <span class="text-rose-400">*</span>
+          </label>
+          <input
+            type="text"
+            id="address"
+            name="address"
+            required
+            placeholder="مثال: المزة - جانب جامع الأكرم"
+            class="input-field w-full rounded-2xl px-4 py-3.5 text-white placeholder-stone-600 text-sm sm:text-base"
+          />
         </div>
 
         <!-- الدراسة أو العمل -->
         <div>
-          <label class="block text-sm font-bold text-zinc-200 mb-2">
-            الدراسة أو العمل (شو عم تدرس أو شو عم تشتغل) <span class="text-amber-400">*</span>
+          <label for="studyOrWork" class="block text-sm font-bold text-stone-200 mb-2">
+            <i class="fa-solid fa-briefcase text-[#c89d54] ml-1.5"></i>
+            الدراسة أو العمل (شو عم تدرس أو شو عم تشتغل) <span class="text-rose-400">*</span>
           </label>
-          <div class="grid grid-cols-3 gap-2.5 mb-3">
-            <button
-              type="button"
-              data-status="طالب"
-              class="status-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-white/10 bg-zinc-900 text-zinc-300 hover:border-amber-400/50 transition"
-            >
-              طالب
+          <div class="grid grid-cols-3 gap-2 mb-2.5">
+            <button type="button" data-type="طالب" class="category-chip active-chip py-2 px-3 rounded-xl text-xs font-bold border border-[#c89d54] bg-[#c89d54]/20 text-[#f3d79b] transition cursor-pointer">
+              <i class="fa-solid fa-graduation-cap ml-1"></i> طالب
             </button>
-            <button
-              type="button"
-              data-status="عمل / مهنة"
-              class="status-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-white/10 bg-zinc-900 text-zinc-300 hover:border-amber-400/50 transition"
-            >
-              عمل / مهنة
+            <button type="button" data-type="موظف / عامل" class="category-chip py-2 px-3 rounded-xl text-xs font-bold border border-stone-800 bg-stone-900/90 text-stone-400 hover:border-[#c89d54]/50 transition cursor-pointer">
+              <i class="fa-solid fa-hammer ml-1"></i> عمل / مهنة
             </button>
-            <button
-              type="button"
-              data-status="دراسة وعمل"
-              class="status-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-white/10 bg-zinc-900 text-zinc-300 hover:border-amber-400/50 transition"
-            >
-              دراسة وعمل
+            <button type="button" data-type="طالب ويعمل" class="category-chip py-2 px-3 rounded-xl text-xs font-bold border border-stone-800 bg-stone-900/90 text-stone-400 hover:border-[#c89d54]/50 transition cursor-pointer">
+              <i class="fa-solid fa-star ml-1"></i> دراسة وعمل
             </button>
           </div>
-          <input type="hidden" id="status-value" value="" />
           <input
-            id="status-detail"
             type="text"
+            id="studyOrWork"
+            name="studyOrWork"
             required
             placeholder="اكتب التخصص الدراسي أو طبيعة العمل بالتفصيل..."
-            class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm"
+            class="input-field w-full rounded-2xl px-4 py-3.5 text-white placeholder-stone-600 text-sm sm:text-base"
           />
         </div>
 
-        <!-- قسم مهمتك في المسجد (قائمة منسدلة متعددة الخيارات - إلزامية لاختيار خيار واحد على الأقل) -->
-        <div class="p-4 rounded-2xl bg-zinc-900/70 border border-amber-500/25 space-y-3.5">
-          <div class="flex items-center justify-between gap-2">
-            <label class="block text-sm font-extrabold text-amber-300">
-              مهمتك في المسجد <span class="text-red-400">*</span>
-            </label>
-            <span class="text-[11px] text-zinc-400">اختر خياراً واحداً أو أكثر</span>
-          </div>
-
-          <!-- زر القائمة المنسدلة -->
-          <div class="relative" id="mission-dropdown-wrapper">
-            <button
-              type="button"
-              id="mission-dropdown-btn"
-              aria-expanded="false"
-              class="input-dark w-full rounded-xl px-3.5 py-3 text-sm flex items-center justify-between gap-2 text-right cursor-pointer"
-            >
-              <span id="mission-dropdown-summary" class="text-zinc-400 truncate">
-                اختر مهمتك في المسجد (من القائمة المنسدلة)...
-              </span>
-              <svg id="mission-chevron" class="w-4 h-4 text-amber-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-
-            <!-- محتوى القائمة المنسدلة -->
-            <div
-              id="mission-dropdown-menu"
-              class="hidden mt-2 rounded-xl bg-[#18181d] border border-amber-500/30 shadow-2xl p-2 space-y-1.5 z-30"
-            >
-              <!-- الخيار 1: مساعد في لجنة -->
-              <label class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-white/5 cursor-pointer transition">
-                <input
-                  type="checkbox"
-                  id="mission-committee"
-                  value="مساعد في لجنة"
-                  class="mission-checkbox w-4 h-4 accent-amber-400 rounded cursor-pointer"
-                />
-                <div class="flex-1">
-                  <div class="text-sm font-bold text-zinc-100">مساعد في لجنة</div>
-                  <div class="text-[11px] text-zinc-400">المساهمة في إحدى اللجان المعتمدة للمسجد</div>
-                </div>
-              </label>
-
-              <!-- الخيار 2: مساعد في دورة بالقرآن الكريم -->
-              <label class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-white/5 cursor-pointer transition">
-                <input
-                  type="checkbox"
-                  id="mission-quran"
-                  value="مساعد في دورة بالقرآن الكريم"
-                  class="mission-checkbox w-4 h-4 accent-amber-400 rounded cursor-pointer"
-                />
-                <div class="flex-1">
-                  <div class="text-sm font-bold text-zinc-100">مساعد في دورة بالقرآن الكريم</div>
-                  <div class="text-[11px] text-zinc-400">متابعة وتدريس أو مساعدة في حلقة قرآنية</div>
-                </div>
-              </label>
-
-              <!-- الخيار 3: متطوع / خدمة عامة في المسجد -->
-              <label class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-white/5 cursor-pointer transition">
-                <input
-                  type="checkbox"
-                  id="mission-general"
-                  value="مشاركة / خدمة عامة في المسجد"
-                  class="mission-checkbox w-4 h-4 accent-amber-400 rounded cursor-pointer"
-                />
-                <div class="flex-1">
-                  <div class="text-sm font-bold text-zinc-100">مشاركة / خدمة عامة في المسجد</div>
-                  <div class="text-[11px] text-zinc-400">تنظيم الفعاليات والأنشطة والخدمات المسجدية</div>
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <!-- شارات الخيارات المختارة حالياً -->
-          <div id="selected-missions-badges" class="flex flex-wrap gap-1.5 min-h-[24px]"></div>
-
-          <!-- الحقول الشرطية عند اختيار "مساعد في لجنة" -->
-          <div id="committee-fields" class="hidden pt-2 border-t border-white/10 space-y-2">
-            <label for="committee-select" class="block text-xs sm:text-sm font-bold text-zinc-200">
-              ما هي اللجنة التي تساعد فيها؟ <span class="text-red-400">*</span>
-            </label>
-            <select
-              id="committee-select"
-              class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm"
-            >
-              <option value="">-- اختر اسم اللجنة --</option>
-            </select>
-            <p class="text-[11px] text-zinc-400">يتم إدارة أسماء اللجان من تبويب الإعدادات في لوحة الأدمن.</p>
-          </div>
-
-          <!-- الحقول الشرطية الإلزامية عند اختيار "مساعد في دورة بالقرآن الكريم" -->
-          <div id="quran-fields" class="hidden pt-2 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="quran-circle-name" class="block text-xs sm:text-sm font-bold text-zinc-200 mb-1">
-                حلقته (اسم الحلقة) <span class="text-red-400">*</span>
-              </label>
-              <input
-                id="quran-circle-name"
-                type="text"
-                placeholder="مثال: حلقة الفرقان"
-                class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm"
-              />
-            </div>
-            <div>
-              <label for="quran-teacher-name" class="block text-xs sm:text-sm font-bold text-zinc-200 mb-1">
-                أستاذه (اسم الأستاذ) <span class="text-red-400">*</span>
-              </label>
-              <input
-                id="quran-teacher-name"
-                type="text"
-                placeholder="مثال: الشيخ أحمد"
-                class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm"
-              />
-            </div>
-          </div>
-
-          <!-- اختيار أكثر من لجنة + دوره في مسجد الروضة -->
-          <div class="pt-2 border-t border-white/10 space-y-3.5">
-            <div>
-              <label class="block text-xs sm:text-sm font-bold text-zinc-200 mb-1.5">
-                اللجان التي تساعد فيها (يمكن اختيار أكثر من لجنة)
-              </label>
-              <div id="multi-committees-box" class="flex flex-wrap gap-2"></div>
-              <p class="text-[11px] text-zinc-400 mt-1">يمكنك تحديد لجنة واحدة أو أكثر من اللجان التي تشارك فيها.</p>
-            </div>
-
-            <div>
-              <label for="rawda-role-input" class="block text-xs sm:text-sm font-bold text-zinc-200 mb-1.5">
-                دوره في مسجد الروضة
-              </label>
-              <input
-                id="rawda-role-input"
-                type="text"
-                placeholder="مثال: أستاذ مساعد، أستاذ حلقة، توزيع مصنفات..."
-                class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm"
-              />
-            </div>
-          </div>
+        <!-- زر الإرسال الذهبي -->
+        <div class="pt-2">
+          <button
+            type="submit"
+            id="submitBtn"
+            class="gold-gradient-btn w-full py-4 px-6 rounded-2xl active:scale-[0.99] font-black text-base sm:text-lg shadow-lg shadow-[#c89d54]/20 transition flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <i class="fa-solid fa-paper-plane"></i>
+            <span id="submitBtnText">إرسال البيانات</span>
+          </button>
         </div>
-
-        <!-- زر الإرسال -->
-        <button
-          type="submit"
-          id="submit-btn"
-          class="gold-gradient w-full py-3.5 px-6 rounded-xl text-zinc-950 font-extrabold text-sm sm:text-base shadow-lg hover:brightness-105 active:scale-[0.99] transition cursor-pointer"
-        >
-          إرسال البيانات
-        </button>
       </form>
 
-      <!-- رسالة النجاح بعد الإرسال -->
-      <div id="success-box" class="hidden text-center py-6 space-y-4">
-        <div class="w-14 h-14 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto text-2xl font-bold">
-          ✓
+      <!-- رسالة النجاح بعد التسجيل -->
+      <div id="successState" class="hidden text-center py-6 space-y-5">
+        <div class="w-20 h-20 rounded-full bg-[#c89d54]/15 border-2 border-[#c89d54] flex items-center justify-center mx-auto text-[#e5c17b] text-4xl shadow-lg shadow-[#c89d54]/20">
+          <i class="fa-solid fa-check"></i>
         </div>
-        <h2 class="text-xl font-extrabold text-emerald-300">تم تسجيل بياناتك بنجاح!</h2>
-        <p id="success-details" class="text-sm text-zinc-300"></p>
+        <div>
+          <h2 class="text-2xl font-black text-white">تم تسجيل بياناتك بنجاح!</h2>
+          <p id="successWelcomeMsg" class="text-stone-300 text-sm sm:text-base mt-2">
+            بارك الله فيك، تم حفظ معلوماتك في قاعدة بيانات رجل بألف.
+          </p>
+        </div>
         <button
           type="button"
-          id="register-another-btn"
-          class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-bold text-white transition cursor-pointer"
+          id="registerAnotherBtn"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-stone-900 hover:bg-stone-800 border border-[#c89d54]/40 text-[#e5c17b] font-bold text-sm transition cursor-pointer"
         >
-          + تسجيل شخص آخر
+          <i class="fa-solid fa-plus"></i>
+          <span>تسجيل شخص آخر</span>
         </button>
       </div>
     </section>
-
-    <!-- الفوتر وزر الأدمن المخفي -->
-    <footer class="mt-8 text-center space-y-2">
-      <p class="text-xs text-zinc-500">جميع الحقوق محفوظة © 2024 - 2026 — إحصائيات رجل بألف</p>
-      <div>
-        <button
-          type="button"
-          id="open-admin-modal-btn"
-          class="text-xs text-zinc-600 hover:text-amber-400 transition px-3 py-1.5 rounded-lg cursor-pointer"
-        >
-          أدمن
-        </button>
-      </div>
-    </footer>
   </main>
 
-  <!-- نافذة تسجيل دخول الأدمن -->
-  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="card-dark rounded-2xl w-full max-w-sm p-6 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <h2 class="text-lg font-extrabold gold-text">🛡️ دخول الإدارة</h2>
-        <button type="button" id="close-admin-login-btn" class="text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
-      </div>
-      <div>
-        <label for="admin-password-input" class="block text-xs font-bold text-zinc-300 mb-1.5">كلمة المرور</label>
-        <input
-          id="admin-password-input"
-          type="password"
-          placeholder="أدخل كلمة مرور الأدمن..."
-          class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm"
-        />
-      </div>
-      <button
-        type="button"
-        id="confirm-admin-login-btn"
-        class="gold-gradient w-full py-2.5 rounded-xl text-zinc-950 font-extrabold text-sm cursor-pointer"
-      >
-        دخول إلى الإحصائيات
-      </button>
-    </div>
-  </div>
+  <!-- ========================================================= -->
+  <!-- 2. لوحة تحكم الأدمن والإحصائيات المتقدمة (Admin Dashboard)   -->
+  <!-- ========================================================= -->
+  <section id="adminDashboard" class="hidden w-full max-w-7xl mx-auto px-4 pt-6 pb-16">
 
-  <!-- لوحة تحكم الأدمن والإحصائيات -->
-  <section id="admin-dashboard" class="hidden max-w-6xl mx-auto px-4 py-8 space-y-6">
-    <!-- رأس اللوحة -->
-    <div class="card-dark rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+    <!-- شريط علوي للوحة الأدمن -->
+    <div class="glass-card rounded-3xl p-4 sm:p-6 mb-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
       <div class="flex items-center gap-3.5">
-        <img
-          id="admin-logo-preview"
-          src="https://placehold.co/120x120/141417/d4af37?text=1000+1"
-          onerror="this.onerror=null;this.src='https://placehold.co/120x120/141417/d4af37?text=1000+1';"
-          alt="شعار اللوحة"
-          class="w-12 h-12 rounded-xl object-contain bg-zinc-900 p-1 border border-amber-500/25"
-        />
+        <div class="w-12 h-12 rounded-2xl gold-gradient-btn flex items-center justify-center font-black text-xl shadow-lg">
+          <i class="fa-solid fa-chart-pie"></i>
+        </div>
         <div>
-          <h1 class="text-xl sm:text-2xl font-extrabold gold-text">لوحة إحصائيات رجل بألف</h1>
-          <p class="text-xs text-zinc-400">متابعة المسجلين، المهام المسجدية، اللجان، والحلقات القرآنية</p>
+          <h1 class="text-xl sm:text-2xl font-black text-white">لوحة إحصائيات <span class="gold-gradient-text">رجل بألف</span></h1>
+          <p class="text-xs sm:text-sm text-stone-400">تحليل مباشر للبيانات، التصدير، وتخصيص الشعار</p>
         </div>
       </div>
 
-      <!-- أزرار التحكم -->
+      <!-- أزرار الإجراءات السريعة -->
       <div class="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          id="toggle-settings-btn"
-          class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition cursor-pointer"
-        >
-          ⚙️ الإعدادات واللجان
+        <button id="refreshDataBtn" class="px-3.5 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-200 text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-rotate text-[#c89d54]"></i>
+          <span>تحديث</span>
         </button>
-        <button
-          type="button"
-          id="export-excel-btn"
-          class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition cursor-pointer"
-        >
-          📊 تصدير Excel
+
+        <button id="exportExcelBtn" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-md transition flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-file-excel"></i>
+          <span>تصدير Excel</span>
         </button>
-        <button
-          type="button"
-          id="export-pdf-btn"
-          class="px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 hover:bg-sky-500/25 transition cursor-pointer"
-        >
-          📄 طباعة / PDF
+
+        <button id="exportPdfBtn" class="px-4 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-600 text-white text-xs sm:text-sm font-bold shadow-md transition flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>تصدير PDF</span>
         </button>
-        <button
-          type="button"
-          id="change-password-btn"
-          class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-zinc-200 hover:bg-white/15 transition cursor-pointer"
-        >
-          🔑 كلمة السر
+
+        <!-- زر رفع وتحديث اللوجو مباشرة دون تعديل الكود -->
+        <label for="uploadLogoInput" class="px-3.5 py-2.5 rounded-xl bg-[#c89d54]/15 hover:bg-[#c89d54]/25 border border-[#c89d54]/45 text-[#e5c17b] text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-image"></i>
+          <span>تعيين اللوجو</span>
+          <input type="file" id="uploadLogoInput" accept="image/*" class="hidden" />
+        </label>
+
+        <button id="openChangePassBtn" class="px-3.5 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 border border-[#c89d54]/40 text-[#e5c17b] text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-key"></i>
+          <span>كلمة السر</span>
         </button>
-        <button
-          type="button"
-          id="exit-admin-btn"
-          class="px-3.5 py-2 rounded-xl text-xs font-bold bg-red-500/15 text-red-300 border border-red-500/30 hover:bg-red-500/25 transition cursor-pointer"
-        >
-          خروج
+
+        <button id="logoutAdminBtn" class="px-3.5 py-2.5 rounded-xl bg-stone-900 hover:bg-rose-950/60 border border-stone-800 hover:border-rose-500/40 text-stone-300 hover:text-rose-300 text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>خروج</span>
         </button>
       </div>
     </div>
 
-    <!-- قسم الإعدادات (إدارة اللجان وتغيير الشعار) -->
-    <div id="settings-panel" class="hidden card-dark rounded-2xl p-5 sm:p-6 space-y-5">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <h2 class="text-base sm:text-lg font-extrabold text-amber-300">⚙️ إعدادات اللجان والشعار</h2>
-        <button type="button" id="close-settings-btn" class="text-xs text-zinc-400 hover:text-white cursor-pointer">إغلاق</button>
+    <!-- بطاقات المؤشرات الرئيسية (KPIs) -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-6">
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border-r-4 border-r-[#c89d54]">
+        <div class="flex items-center justify-between text-stone-400 text-xs sm:text-sm font-bold mb-1">
+          <span>إجمالي المسجلين</span>
+          <i class="fa-solid fa-users text-[#c89d54] text-base"></i>
+        </div>
+        <div id="kpiTotal" class="text-2xl sm:text-3xl font-black text-white mt-1">0</div>
+        <div class="text-[11px] text-[#e5c17b] mt-1">عضو مسجل في القاعدة</div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- إدارة أسماء اللجان -->
-        <div class="space-y-3">
-          <label for="new-committee-input" class="block text-sm font-bold text-zinc-200">
-            إضافة لجنة جديدة (تظهر في خيار "مساعد في لجنة")
-          </label>
-          <div class="flex gap-2">
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border-r-4 border-r-amber-400">
+        <div class="flex items-center justify-between text-stone-400 text-xs sm:text-sm font-bold mb-1">
+          <span>مسجلين اليوم</span>
+          <i class="fa-solid fa-calendar-day text-amber-400 text-base"></i>
+        </div>
+        <div id="kpiToday" class="text-2xl sm:text-3xl font-black text-white mt-1">0</div>
+        <div class="text-[11px] text-amber-300 mt-1">إضافة جديدة اليوم</div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border-r-4 border-r-stone-400">
+        <div class="flex items-center justify-between text-stone-400 text-xs sm:text-sm font-bold mb-1">
+          <span>نسبة الطلاب</span>
+          <i class="fa-solid fa-graduation-cap text-stone-300 text-base"></i>
+        </div>
+        <div id="kpiStudents" class="text-2xl sm:text-3xl font-black text-white mt-1">0%</div>
+        <div id="kpiStudentsSub" class="text-[11px] text-stone-400 mt-1">0 طالب / 0 عامل</div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border-r-4 border-r-[#9e7634]">
+        <div class="flex items-center justify-between text-stone-400 text-xs sm:text-sm font-bold mb-1">
+          <span>أكثر منطقة حضوراً</span>
+          <i class="fa-solid fa-map-pin text-[#c89d54] text-base"></i>
+        </div>
+        <div id="kpiTopArea" class="text-lg sm:text-xl font-black text-white mt-1 truncate">-</div>
+        <div id="kpiTopAreaSub" class="text-[11px] text-[#d6b984] mt-1">حسب عنوان السكن</div>
+      </div>
+    </div>
+
+    <!-- قسم الرسوم البيانية المتقدمة -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+      <div class="glass-card rounded-3xl p-5">
+        <h3 class="text-base font-extrabold text-white mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-chart-pie text-[#c89d54]"></i>
+          <span>توزيع الفئات (الدراسة والعمل)</span>
+        </h3>
+        <div class="relative h-64 w-full flex items-center justify-center">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-5">
+        <h3 class="text-base font-extrabold text-white mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-chart-bar text-[#e5c17b]"></i>
+          <span>أكثر المناطق السكنية تسجيلاً</span>
+        </h3>
+        <div class="relative h-64 w-full">
+          <canvas id="areaChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- جدول البيانات والبحث والفلترة -->
+    <div class="glass-card rounded-3xl p-5 sm:p-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+        <div>
+          <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
+            <i class="fa-solid fa-table-list text-[#c89d54]"></i>
+            <span>سجل الأسماء الكامل</span>
+            <span id="filteredCountBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-[#c89d54]/20 text-[#e5c17b] font-bold">0</span>
+          </h3>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+          <div class="relative flex-1 sm:w-72">
+            <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
             <input
-              id="new-committee-input"
               type="text"
-              placeholder="مثال: اللجنة الإعلامية، لجنة الصيانة..."
-              class="input-dark flex-1 rounded-xl px-3.5 py-2 text-sm"
+              id="searchInput"
+              placeholder="بحث بالاسم، الكنية، الرقم، المنطقة..."
+              class="input-field w-full rounded-xl pr-10 pl-4 py-2.5 text-sm text-white placeholder-stone-600"
             />
-            <button
-              type="button"
-              id="add-committee-btn"
-              class="gold-gradient px-4 py-2 rounded-xl text-zinc-950 font-extrabold text-xs sm:text-sm shrink-0 cursor-pointer"
-            >
-              + إضافة
-            </button>
           </div>
-          <div id="committees-list" class="flex flex-wrap gap-2 pt-1"></div>
-        </div>
 
-        <!-- تغيير اللوجو -->
-        <div class="space-y-3">
-          <label for="logo-url-input" class="block text-sm font-bold text-zinc-200">
-            تحديث رابط شعار المبادرة (اللوجو)
-          </label>
-          <div class="flex gap-2">
-            <input
-              id="logo-url-input"
-              type="url"
-              placeholder="https://example.com/logo.png"
-              class="input-dark flex-1 rounded-xl px-3.5 py-2 text-sm text-left"
-              dir="ltr"
-            />
-            <button
-              type="button"
-              id="save-logo-btn"
-              class="px-4 py-2 rounded-xl bg-amber-500/20 text-amber-200 border border-amber-500/30 font-bold text-xs sm:text-sm shrink-0 cursor-pointer"
-            >
-              حفظ اللوجو
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- بطاقات الإحصائيات الرئيسية -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="card-dark rounded-2xl p-4 sm:p-5">
-        <div class="text-xs text-zinc-400 mb-1">إجمالي المسجلين</div>
-        <div id="stat-total" class="text-2xl sm:text-3xl font-extrabold gold-text">0</div>
-        <div class="text-[11px] text-zinc-500 mt-1">مسجل في القاعدة</div>
-      </div>
-      <div class="card-dark rounded-2xl p-4 sm:p-5">
-        <div class="text-xs text-zinc-400 mb-1">مساعدون في لجان</div>
-        <div id="stat-committee" class="text-2xl sm:text-3xl font-extrabold text-amber-300">0</div>
-        <div class="text-[11px] text-zinc-500 mt-1">حسب اللجان المحددة</div>
-      </div>
-      <div class="card-dark rounded-2xl p-4 sm:p-5">
-        <div class="text-xs text-zinc-400 mb-1">مساعدون في حلقات القرآن</div>
-        <div id="stat-quran" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">0</div>
-        <div class="text-[11px] text-zinc-500 mt-1">مع تحديد الحلقة والأستاذ</div>
-      </div>
-      <div class="card-dark rounded-2xl p-4 sm:p-5">
-        <div class="text-xs text-zinc-400 mb-1">أكثر منطقة سكنية</div>
-        <div id="stat-top-area" class="text-lg sm:text-xl font-extrabold text-zinc-100 truncate">-</div>
-        <div id="stat-top-area-count" class="text-[11px] text-zinc-500 mt-1">0 مسجل</div>
-      </div>
-    </div>
-
-    <!-- الرسوم البيانية المحدثة (الدراسة/العمل + مهام المسجد واللجان) -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-      <div class="card-dark rounded-2xl p-5">
-        <h3 class="text-sm sm:text-base font-extrabold text-zinc-100 mb-3">توزيع فئات الدراسة والعمل</h3>
-        <div class="h-64 flex items-center justify-center">
-          <canvas id="status-chart"></canvas>
-        </div>
-      </div>
-      <div class="card-dark rounded-2xl p-5">
-        <h3 class="text-sm sm:text-base font-extrabold text-zinc-100 mb-3">إحصائيات المهام واللجان في المسجد</h3>
-        <div class="h-64 flex items-center justify-center">
-          <canvas id="missions-chart"></canvas>
-        </div>
-      </div>
-    </div>
-
-    <!-- ملخص اللجان وحلقات القرآن الكريم -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-      <div class="card-dark rounded-2xl p-5">
-        <h3 class="text-sm sm:text-base font-extrabold text-amber-300 mb-3">🏛️ توزيع المساعدين حسب اللجان</h3>
-        <div id="committees-breakdown" class="space-y-2 text-sm"></div>
-      </div>
-      <div class="card-dark rounded-2xl p-5">
-        <h3 class="text-sm sm:text-base font-extrabold text-emerald-300 mb-3">📖 الحلقات القرآنية والأساتذة</h3>
-        <div id="quran-breakdown" class="space-y-2 text-sm"></div>
-      </div>
-    </div>
-
-    <!-- جدول السجل الكامل مع الفلاتر -->
-    <div class="card-dark rounded-2xl p-5 space-y-4">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <h3 class="text-base font-extrabold text-zinc-100">📋 سجل الأسماء الكامل</h3>
-        <div class="flex flex-wrap items-center gap-2">
-          <input
-            id="search-input"
-            type="text"
-            placeholder="بحث بالاسم، الكنية، اللجنة، الحلقة..."
-            class="input-dark rounded-xl px-3 py-2 text-xs sm:text-sm w-full sm:w-64"
-          />
-          <select id="filter-mission" class="input-dark rounded-xl px-3 py-2 text-xs sm:text-sm">
-            <option value="ALL">كل المهام</option>
-            <option value="مساعد في لجنة">مساعد في لجنة</option>
-            <option value="مساعد في دورة بالقرآن الكريم">مساعد في دورة بالقرآن الكريم</option>
-            <option value="مشاركة / خدمة عامة في المسجد">مشاركة / خدمة عامة في المسجد</option>
+          <select id="categoryFilter" class="input-field rounded-xl px-3.5 py-2.5 text-sm text-stone-200">
+            <option value="ALL">كل الفئات</option>
+            <option value="طالب">طالب</option>
+            <option value="موظف / عامل">عمل / مهنة</option>
+            <option value="طالب ويعمل">دراسة وعمل</option>
           </select>
-          <button
-            type="button"
-            id="clear-all-btn"
-            class="px-3 py-2 rounded-xl text-xs font-bold bg-red-500/15 text-red-300 hover:bg-red-500/25 transition cursor-pointer"
-          >
-            حذف الكل
-          </button>
         </div>
       </div>
 
-      <div class="overflow-x-auto">
-        <table class="w-full text-right border-collapse text-xs sm:text-sm">
+      <!-- الجدول المتجاوب -->
+      <div class="overflow-x-auto rounded-2xl border border-stone-800">
+        <table class="w-full text-right border-collapse">
           <thead>
-            <tr class="border-b border-white/10 text-zinc-400">
-              <th class="py-2.5 px-3">#</th>
-              <th class="py-2.5 px-3">الاسم / الكنية</th>
-              <th class="py-2.5 px-3">الهاتف</th>
-              <th class="py-2.5 px-3">العنوان</th>
-              <th class="py-2.5 px-3">الدراسة / العمل</th>
-              <th class="py-2.5 px-3">حلقته وأستاذه</th>
-              <th class="py-2.5 px-3">اللجان</th>
-              <th class="py-2.5 px-3">دوره في مسجد الروضة</th>
-              <th class="py-2.5 px-3">مهمته في المسجد</th>
-              <th class="py-2.5 px-3">إجراء</th>
+            <tr class="bg-stone-950 text-[#e5c17b] text-xs sm:text-sm border-b border-stone-800">
+              <th class="py-3.5 px-4 font-bold">#</th>
+              <th class="py-3.5 px-4 font-bold">الاسم</th>
+              <th class="py-3.5 px-4 font-bold">الكنية</th>
+              <th class="py-3.5 px-4 font-bold">رقم الهاتف</th>
+              <th class="py-3.5 px-4 font-bold">عنوان المنزل</th>
+              <th class="py-3.5 px-4 font-bold">الدراسة / العمل</th>
+              <th class="py-3.5 px-4 font-bold">التاريخ</th>
+              <th class="py-3.5 px-4 font-bold text-center">إجراء</th>
             </tr>
           </thead>
-          <tbody id="records-tbody" class="divide-y divide-white/5"></tbody>
+          <tbody id="membersTableBody" class="divide-y divide-stone-800/70 text-xs sm:text-sm">
+            <tr>
+              <td colspan="8" class="py-10 text-center text-stone-400">
+                <i class="fa-solid fa-spinner fa-spin text-[#c89d54] text-xl ml-2"></i>
+                جاري تحميل البيانات...
+              </td>
+            </tr>
+          </tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <!-- نافذة تعديل بيانات مسجل -->
-  <div id="edit-record-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="card-dark rounded-2xl w-full max-w-2xl p-5 sm:p-6 space-y-4 shadow-2xl my-8">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <h3 class="text-base sm:text-lg font-extrabold gold-text">✏️ تعديل بيانات المسجل</h3>
-        <button type="button" id="close-edit-modal-btn" class="text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+  <!-- ========================================================= -->
+  <!-- 3. التذييل ورابط الأدمن المخفي نسبياً أسفل الصفحة           -->
+  <!-- ========================================================= -->
+  <footer class="w-full py-6 px-4 text-center border-t border-stone-900/90">
+    <div class="max-w-2xl mx-auto flex flex-col items-center justify-center gap-2">
+      <p class="text-xs text-stone-600">
+        جميع الحقوق محفوظة &copy; <span id="currentYear"></span> — إحصائيات رجل بألف (1=1000)
+      </p>
+      <!-- زر أدمن هادئ ومندمج في أسفل الصفحة -->
+      <button
+        id="hiddenAdminTrigger"
+        type="button"
+        title="دخول الإدارة"
+        class="text-[11px] text-stone-800 hover:text-[#c89d54] transition-colors duration-300 px-3 py-1 rounded-lg select-none cursor-pointer"
+      >
+        أدمن
+      </button>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- 4. نافذة تسجيل دخول الأدمن (Password Modal)               -->
+  <!-- ========================================================= -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-sm rounded-3xl p-6 border border-[#c89d54]/40">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-[#c89d54]"></i>
+          <span>دخول الإدارة</span>
+        </h3>
+        <button type="button" id="closeLoginModalBtn" class="text-stone-400 hover:text-white p-1.5 cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
       </div>
 
-      <form id="edit-record-form" class="space-y-4">
-        <input type="hidden" id="edit-record-id" />
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label for="edit-full-name" class="block text-xs font-bold text-zinc-300 mb-1">الاسم *</label>
-            <input id="edit-full-name" type="text" required class="input-dark w-full rounded-xl px-3.5 py-2 text-sm" />
-          </div>
-          <div>
-            <label for="edit-nickname" class="block text-xs font-bold text-zinc-300 mb-1">الكنية (أو من؟) *</label>
-            <input id="edit-nickname" type="text" required class="input-dark w-full rounded-xl px-3.5 py-2 text-sm" />
-          </div>
+      <form id="adminLoginForm" class="space-y-4">
+        <div>
+          <label for="adminPasswordInput" class="block text-xs font-bold text-stone-300 mb-2">
+            كلمة المرور
+          </label>
+          <input
+            type="password"
+            id="adminPasswordInput"
+            required
+            placeholder="أدخل كلمة مرور الأدمن..."
+            class="input-field w-full rounded-xl px-4 py-3 text-white text-sm"
+          />
+          <p class="text-[11px] text-stone-500 mt-1.5">
+            كلمة المرور الافتراضية أول مرة: <span class="text-[#c89d54] font-mono">123456</span>
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label for="edit-phone" class="block text-xs font-bold text-zinc-300 mb-1">رقم الهاتف / الواتساب *</label>
-            <input id="edit-phone" type="tel" required dir="ltr" class="input-dark w-full rounded-xl px-3.5 py-2 text-sm text-left" />
-          </div>
-          <div>
-            <label for="edit-address" class="block text-xs font-bold text-zinc-300 mb-1">عنوان السكن *</label>
-            <input id="edit-address" type="text" required class="input-dark w-full rounded-xl px-3.5 py-2 text-sm" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label for="edit-status-type" class="block text-xs font-bold text-zinc-300 mb-1">الدراسة أو العمل *</label>
-            <select id="edit-status-type" class="input-dark w-full rounded-xl px-3.5 py-2 text-sm">
-              <option value="طالب">طالب</option>
-              <option value="عمل / مهنة">عمل / مهنة</option>
-              <option value="دراسة وعمل">دراسة وعمل</option>
-              <option value="غير محدد">غير محدد</option>
-            </select>
-          </div>
-          <div>
-            <label for="edit-status-detail" class="block text-xs font-bold text-zinc-300 mb-1">التخصص أو طبيعة العمل *</label>
-            <input id="edit-status-detail" type="text" required class="input-dark w-full rounded-xl px-3.5 py-2 text-sm" />
-          </div>
-        </div>
-
-        <!-- مهام المسجد -->
-        <div class="p-3.5 rounded-xl bg-zinc-900/80 border border-amber-500/20 space-y-2.5">
-          <label class="block text-xs font-extrabold text-amber-300">مهمته في المسجد (اختر واحداً أو أكثر) *</label>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-            <label class="flex items-center gap-2 p-2 rounded-lg bg-zinc-800/70 cursor-pointer">
-              <input type="checkbox" id="edit-mission-committee" value="مساعد في لجنة" class="accent-amber-400" />
-              <span>مساعد في لجنة</span>
-            </label>
-            <label class="flex items-center gap-2 p-2 rounded-lg bg-zinc-800/70 cursor-pointer">
-              <input type="checkbox" id="edit-mission-quran" value="مساعد في دورة بالقرآن الكريم" class="accent-amber-400" />
-              <span>مساعد في دورة بالقرآن الكريم</span>
-            </label>
-            <label class="flex items-center gap-2 p-2 rounded-lg bg-zinc-800/70 cursor-pointer">
-              <input type="checkbox" id="edit-mission-general" value="مشاركة / خدمة عامة في المسجد" class="accent-amber-400" />
-              <span>مشاركة / خدمة عامة في المسجد</span>
-            </label>
-          </div>
-
-          <!-- اللجان المتعددة -->
-          <div class="pt-2">
-            <label class="block text-xs font-bold text-zinc-300 mb-1">اللجان (يمكن اختيار أكثر من لجنة):</label>
-            <div id="edit-multi-committees-box" class="flex flex-wrap gap-2"></div>
-          </div>
-
-          <!-- حلقته وأستاذه -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            <div>
-              <label for="edit-quran-circle" class="block text-xs font-bold text-zinc-300 mb-1">اسم الحلقة</label>
-              <input id="edit-quran-circle" type="text" placeholder="مثال: حلقة الفرقان" class="input-dark w-full rounded-xl px-3 py-2 text-xs sm:text-sm" />
-            </div>
-            <div>
-              <label for="edit-quran-teacher" class="block text-xs font-bold text-zinc-300 mb-1">اسم الأستاذ</label>
-              <input id="edit-quran-teacher" type="text" placeholder="مثال: الشيخ أحمد" class="input-dark w-full rounded-xl px-3 py-2 text-xs sm:text-sm" />
-            </div>
-          </div>
-
-          <!-- دوره في مسجد الروضة -->
-          <div class="pt-2">
-            <label for="edit-rawda-role" class="block text-xs font-bold text-zinc-300 mb-1">دوره في مسجد الروضة</label>
-            <input id="edit-rawda-role" type="text" placeholder="مثال: أستاذ مساعد، أستاذ حلقة، توزيع مصنفات..." class="input-dark w-full rounded-xl px-3 py-2 text-xs sm:text-sm" />
-          </div>
-        </div>
-
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" id="cancel-edit-modal-btn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs sm:text-sm font-bold cursor-pointer">
-            إلغاء
-          </button>
-          <button type="submit" class="gold-gradient px-5 py-2 rounded-xl text-zinc-950 font-extrabold text-xs sm:text-sm cursor-pointer">
-            حفظ التعديلات
-          </button>
-        </div>
+        <button
+          type="submit"
+          id="verifyPassBtn"
+          class="gold-gradient-btn w-full py-3 rounded-xl font-black text-sm transition cursor-pointer"
+        >
+          دخول إلى الإحصائيات
+        </button>
       </form>
     </div>
   </div>
 
-  <!-- نافذة تغيير كلمة سر الأدمن -->
-  <div id="change-password-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="card-dark rounded-2xl w-full max-w-sm p-6 space-y-4">
-      <h3 class="text-base font-extrabold gold-text">🔑 تغيير كلمة مرور الأدمن</h3>
-      <input id="new-pass-1" type="password" placeholder="كلمة المرور الجديدة" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
-      <input id="new-pass-2" type="password" placeholder="تأكيد كلمة المرور الجديدة" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
-      <div class="flex gap-2">
-        <button type="button" id="save-new-pass-btn" class="gold-gradient flex-1 py-2 rounded-xl text-zinc-950 font-extrabold text-xs sm:text-sm cursor-pointer">حفظ</button>
-        <button type="button" id="cancel-new-pass-btn" class="px-4 py-2 rounded-xl bg-white/10 text-xs sm:text-sm cursor-pointer">إلغاء</button>
+  <!-- ========================================================= -->
+  <!-- 5. نافذة تغيير كلمة المرور (Change Password Modal)         -->
+  <!-- ========================================================= -->
+  <div id="changePassModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-sm rounded-3xl p-6 border border-[#c89d54]/40">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
+          <i class="fa-solid fa-key text-[#c89d54]"></i>
+          <span>تغيير كلمة مرور الأدمن</span>
+        </h3>
+        <button type="button" id="closeChangePassModalBtn" class="text-stone-400 hover:text-white p-1.5 cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="changePassForm" class="space-y-4">
+        <div>
+          <label for="newAdminPass" class="block text-xs font-bold text-stone-300 mb-1.5">كلمة المرور الجديدة</label>
+          <input type="password" id="newAdminPass" required minlength="4" placeholder="أدخل كلمة المرور الجديدة" class="input-field w-full rounded-xl px-4 py-3 text-white text-sm" />
+        </div>
+        <div>
+          <label for="confirmNewAdminPass" class="block text-xs font-bold text-stone-300 mb-1.5">تأكيد كلمة المرور الجديدة</label>
+          <input type="password" id="confirmNewAdminPass" required minlength="4" placeholder="أعد كتابة كلمة المرور" class="input-field w-full rounded-xl px-4 py-3 text-white text-sm" />
+        </div>
+        <button type="submit" id="saveNewPassBtn" class="gold-gradient-btn w-full py-3 rounded-xl font-black text-sm transition cursor-pointer">
+          حفظ كلمة المرور الجديدة
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 6. نافذة تأكيد الحذف (Delete Confirmation Modal)           -->
+  <!-- ========================================================= -->
+  <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-sm rounded-3xl p-6 border border-rose-500/30 text-center">
+      <div class="w-14 h-14 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto text-2xl mb-3">
+        <i class="fa-solid fa-trash-can"></i>
+      </div>
+      <h3 class="text-lg font-extrabold text-white">تأكيد حذف السجل</h3>
+      <p id="deleteTargetText" class="text-sm text-stone-300 mt-2">هل أنت متأكد من حذف هذا الاسم نهائياً؟</p>
+      <div class="flex items-center gap-3 mt-6">
+        <button type="button" id="cancelDeleteBtn" class="flex-1 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 font-bold text-sm cursor-pointer">
+          إلغاء
+        </button>
+        <button type="button" id="confirmDeleteBtn" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm cursor-pointer">
+          نعم، احذف
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- Firebase SDK (Compat لسهولة الاستخدام بدون Bundler) -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <!-- حاوية مخفية لتوليد ملف PDF عربي نظيف ومنسق -->
+  <div id="pdfExportWrapper" style="position: fixed; left: -9999px; top: 0; width: 1050px; background: #ffffff; color: #111827; padding: 32px; direction: rtl; font-family: 'Cairo', sans-serif;"></div>
 
-  <script>
-    // =========================================================================
-    // 1. إعدادات التخزين المحلي و Firebase Firestore
-    // =========================================================================
-    const STORAGE_KEYS = {
-      RECORDS: 'rajul_alf_records_v2',
-      COMMITTEES: 'rajul_alf_committees_v1',
-      ADMIN_PASS: 'rajul_alf_admin_pass_v1',
-      LOGO_URL: 'rajul_alf_logo_url_v1'
+  <!-- ========================================================= -->
+  <!-- 7. البرمجة والربط مع Firebase Firestore                   -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      doc,
+      getDoc,
+      setDoc,
+      deleteDoc,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // إعدادات Firebase الخاصة بمشروعك
+    const firebaseConfig = {
+      apiKey: "AIzaSyCmgHOmOuuAcgcMBLupnf39OeR45Spf8Mo",
+      authDomain: "wake-wake-6fb98.firebaseapp.com",
+      projectId: "wake-wake-6fb98",
+      storageBucket: "wake-wake-6fb98.firebasestorage.app",
+      messagingSenderId: "677970870264",
+      appId: "1:677970870264:web:2e7ab3b7a7984bc1fda00d",
+      measurementId: "G-X44K9TMLKV"
     };
 
-    const DEFAULT_COMMITTEES = [
-      'اللجنة الدعوية',
-      'اللجنة الاجتماعية',
-      'اللجنة الإعلامية',
-      'لجنة الصيانة والخدمات'
-    ];
+    // تهيئة التطبيق وقاعدة البيانات
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-    // تهيئة Firebase بشكل آمن مع fallback إلى localStorage إذا لم يتم ضبط المفاتيح
-    let db = null;
-    try {
-      const firebaseConfig = window.__FIREBASE_CONFIG__ || null;
-      if (firebaseConfig && firebaseConfig.projectId) {
-        if (!firebase.apps.length) {
-          firebase.initializeApp(firebaseConfig);
-        }
-        db = firebase.firestore();
-      }
-    } catch (err) {
-      console.warn('Firestore غير مفعّل بعد، سيتم الاعتماد على التخزين المحلي:', err);
-    }
+    // أسماء المجموعات (Collections) في Firestore
+    const MEMBERS_COLLECTION = "rajul_bialf_members";
+    const SETTINGS_DOC_PATH = ["rajul_bialf_settings", "admin_config"];
+    const LOGO_DOC_PATH = ["rajul_bialf_settings", "brand_logo"];
+    const DEFAULT_ADMIN_PASSWORD = "123456";
 
-    let records = [];
-    let committees = [];
-    let statusChartInstance = null;
-    let missionsChartInstance = null;
+    // متغيرات الحالة
+    let selectedCategory = "طالب";
+    let allMembers = [];
+    let filteredMembers = [];
+    let pendingDeleteId = null;
+    let categoryChartInstance = null;
+    let areaChartInstance = null;
 
-    // عرض إشعار للمستخدم (بديل عن alert)
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const colorMap = {
-        success: 'bg-emerald-950/95 border-emerald-500/40 text-emerald-200',
-        error: 'bg-red-950/95 border-red-500/40 text-red-200',
-        info: 'bg-zinc-900/95 border-amber-500/40 text-amber-200'
-      };
-      const el = document.createElement('div');
-      el.className = `px-4 py-3 rounded-xl border text-xs sm:text-sm font-bold shadow-xl backdrop-blur-md transition ${colorMap[type] || colorMap.info}`;
-      el.textContent = message;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        setTimeout(() => el.remove(), 250);
-      }, 3200);
-    }
+    // ضبط السنة الحالية
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
 
-    // =========================================================================
-    // 2. تحميل وحفظ اللجان والشعار وكلمة المرور
-    // =========================================================================
-    function loadCommittees() {
+    // تحميل اللوجو المحفوظ في Firebase إن وجد (ليظهر عند الجميع مباشرة)
+    async function loadSavedBrandLogo() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEYS.COMMITTEES);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          committees = Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_COMMITTEES];
-        } else {
-          committees = [...DEFAULT_COMMITTEES];
-          localStorage.setItem(STORAGE_KEYS.COMMITTEES, JSON.stringify(committees));
+        const logoSnap = await getDoc(doc(db, ...LOGO_DOC_PATH));
+        if (logoSnap.exists() && logoSnap.data().dataUrl) {
+          const img = document.getElementById("brandLogoImg");
+          const fallback = document.getElementById("defaultLogoSvg");
+          img.src = logoSnap.data().dataUrl;
+          img.style.display = "block";
+          fallback.style.display = "none";
         }
-      } catch (e) {
-        committees = [...DEFAULT_COMMITTEES];
-      }
-      renderCommitteeSelect();
-      renderCommitteesManager();
-    }
-
-    function saveCommittees(list) {
-      committees = list;
-      localStorage.setItem(STORAGE_KEYS.COMMITTEES, JSON.stringify(committees));
-      if (db) {
-        db.collection('settings').doc('committees').set({ list: committees }).catch(() => {});
-      }
-      renderCommitteeSelect();
-      renderCommitteesManager();
-    }
-
-    function renderCommitteeSelect() {
-      const select = document.getElementById('committee-select');
-      const currentVal = select.value;
-      select.innerHTML = '<option value="">-- اختر اسم اللجنة --</option>';
-      committees.forEach((name) => {
-        const opt = document.createElement('option');
-        opt.value = name;
-        opt.textContent = name;
-        select.appendChild(opt);
-      });
-      if (committees.includes(currentVal)) {
-        select.value = currentVal;
-      }
-
-      // تحديث صندوق اختيار أكثر من لجنة في النموذج
-      const multiBox = document.getElementById('multi-committees-box');
-      if (multiBox) {
-        const prevSelected = Array.from(multiBox.querySelectorAll('input[type="checkbox"]:checked')).map((el) => el.value);
-        multiBox.innerHTML = '';
-        committees.forEach((name) => {
-          const checked = prevSelected.includes(name) ? 'checked' : '';
-          const lbl = document.createElement('label');
-          lbl.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-800/90 border border-white/10 hover:border-amber-400/50 text-xs font-bold text-zinc-200 cursor-pointer transition';
-          lbl.innerHTML = `
-            <input type="checkbox" value="${escapeHtml(name)}" ${checked} class="multi-committee-cb w-3.5 h-3.5 accent-amber-400 cursor-pointer" />
-            <span>${escapeHtml(name)}</span>
-          `;
-          multiBox.appendChild(lbl);
-        });
+      } catch (err) {
+        console.warn("Logo fetch skipped:", err);
       }
     }
+    loadSavedBrandLogo();
 
-    document.querySelectorAll('.mission-checkbox').forEach((cb) => {
-      cb.addEventListener('change', updateMissionUI);
+    // رفع صورة اللوجو من لوحة الأدمن وضغطها وحفظها في Firestore
+    document.getElementById("uploadLogoInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = new Image();
+        img.onload = async () => {
+          const canvas = document.createElement("canvas");
+          const maxDim = 420;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.88);
+
+          try {
+            await setDoc(doc(db, ...LOGO_DOC_PATH), {
+              dataUrl: compressedDataUrl,
+              updatedAt: serverTimestamp()
+            });
+            const brandImg = document.getElementById("brandLogoImg");
+            brandImg.src = compressedDataUrl;
+            brandImg.style.display = "block";
+            document.getElementById("defaultLogoSvg").style.display = "none";
+            showToast("تم حفظ وتفعيل اللوجو الرسمي بنجاح!", "success");
+          } catch (err) {
+            console.error(err);
+            showToast("تعذر حفظ اللوجو في القاعدة.", "error");
+          }
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
     });
 
-    // =========================================================================
-    // 4. إرسال النموذج والتحقق من الشروط الإلزامية
-    // =========================================================================
-    document.getElementById('registration-form').addEventListener('submit', async (e) => {
+    // دالة إظهار الإشعارات الأنيقة بدلاً من alert
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const colors = {
+        success: "bg-stone-950/95 border-[#c89d54]/70 text-[#f3d79b]",
+        error: "bg-rose-950/95 border-rose-500/60 text-rose-200",
+        info: "bg-stone-900/95 border-[#c89d54]/50 text-stone-200"
+      };
+      const icons = {
+        success: "fa-circle-check text-[#c89d54]",
+        error: "fa-circle-exclamation text-rose-400",
+        info: "fa-circle-info text-[#e5c17b]"
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border shadow-2xl backdrop-blur-md text-sm font-bold transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span>${message}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(-10px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    // اختيار نوع النشاط (طالب / عمل / دراسة وعمل)
+    document.querySelectorAll(".category-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".category-chip").forEach((c) => {
+          c.classList.remove("border-[#c89d54]", "bg-[#c89d54]/20", "text-[#f3d79b]");
+          c.classList.add("border-stone-800", "bg-stone-900/90", "text-stone-400");
+        });
+        chip.classList.remove("border-stone-800", "bg-stone-900/90", "text-stone-400");
+        chip.classList.add("border-[#c89d54]", "bg-[#c89d54]/20", "text-[#f3d79b]");
+        selectedCategory = chip.dataset.type;
+      });
+    });
+
+    // =========================================================
+    // إرسال نموذج التسجيل إلى Firebase Firestore
+    // =========================================================
+    const registrationForm = document.getElementById("registrationForm");
+    registrationForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      const fullName = document.getElementById('full-name').value.trim();
-      const nickname = document.getElementById('nickname').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const address = document.getElementById('address').value.trim();
-      const statusType = document.getElementById('status-value').value.trim();
-      const statusDetail = document.getElementById('status-detail').value.trim();
+      const fullName = document.getElementById("fullName").value.trim();
+      const kunya = document.getElementById("kunya").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const studyOrWork = document.getElementById("studyOrWork").value.trim();
 
-      const hasCommittee = document.getElementById('mission-committee').checked;
-      const hasQuran = document.getElementById('mission-quran').checked;
-      const hasGeneral = document.getElementById('mission-general').checked;
-
-      const missions = [];
-      if (hasCommittee) missions.push('مساعد في لجنة');
-      if (hasQuran) missions.push('مساعد في دورة بالقرآن الكريم');
-      if (hasGeneral) missions.push('مشاركة / خدمة عامة في المسجد');
-
-      const committeeName = hasCommittee ? document.getElementById('committee-select').value.trim() : '';
-      const selectedCommittees = Array.from(document.querySelectorAll('.multi-committee-cb:checked')).map((cb) => cb.value);
-      if (committeeName && !selectedCommittees.includes(committeeName)) {
-        selectedCommittees.unshift(committeeName);
+      if (!fullName || !kunya || !phone || !address || !studyOrWork) {
+        showToast("يرجى تعبئة جميع الحقول المطلوبة قبل الإرسال.", "error");
+        return;
       }
-      const rawdaRole = document.getElementById('rawda-role-input').value.trim();
-      const quranCircle = hasQuran ? document.getElementById('quran-circle-name').value.trim() : '';
-      const quranTeacher = hasQuran ? document.getElementById('quran-teacher-name').value.trim() : '';
-<!-- ... existing ... -->
-        missions,
-        committeeName: selectedCommittees.join(' ، '),
-        selectedCommittees,
-        rawdaRole,
-        quranCircle,
-        quranTeacher,
-        createdAt: new Date().toISOString()
-<!-- ... existing ... -->
-      // توزيع اللجان (يدعم اختيار أكثر من لجنة لكل شخص)
-      const committeeBreakdownMap = {};
-      records.forEach((r) => {
-        const list = Array.isArray(r.selectedCommittees) && r.selectedCommittees.length
-          ? r.selectedCommittees
-          : (r.committeeName ? r.committeeName.split('،').map((s) => s.trim()).filter(Boolean) : []);
-        list.forEach((cName) => {
-          committeeBreakdownMap[cName] = (committeeBreakdownMap[cName] || 0) + 1;
+
+      if (phone.replace(/\D/g, "").length < 7) {
+        showToast("يرجى إدخال رقم هاتف صحيح.", "error");
+        return;
+      }
+
+      const submitBtn = document.getElementById("submitBtn");
+      const submitBtnText = document.getElementById("submitBtnText");
+      submitBtn.disabled = true;
+      submitBtnText.textContent = "جاري الحفظ في القاعدة...";
+
+      try {
+        await addDoc(collection(db, MEMBERS_COLLECTION), {
+          fullName,
+          kunya,
+          phone,
+          address,
+          category: selectedCategory,
+          studyOrWork,
+          createdAt: serverTimestamp(),
+          createdAtClient: new Date().toISOString()
         });
-      });
-<!-- ... existing ... -->
-      if (!filtered.length) {
+
+        registrationForm.classList.add("hidden");
+        document.getElementById("successWelcomeMsg").textContent =
+          `حياك الله يا ${kunya} (${fullName})، تم تسجيل بياناتك بنجاح.`;
+        document.getElementById("successState").classList.remove("hidden");
+        showToast("تم إرسال وتسجيل البيانات بنجاح!", "success");
+      } catch (error) {
+        console.error("Firestore Save Error:", error);
+        const errCode = error?.code || "";
+        if (errCode.includes("permission-denied")) {
+          showToast("مرفوض (permission-denied): عدّل Firestore Rules إلى allow read, write: if true; ثم اضغط Publish.", "error");
+        } else if (errCode.includes("not-found") || errCode.includes("failed-precondition")) {
+          showToast("قاعدة Firestore غير منشأة بعد: أنشئ Firestore Database من لوحة Firebase.", "error");
+        } else {
+          showToast(`تعذر الحفظ (${errCode || "خطأ اتصال"}): تأكد من تفعيل Firestore وقواعد القراءة/الكتابة.`, "error");
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtnText.textContent = "إرسال البيانات";
+      }
+    });
+
+    // زر تسجيل شخص آخر
+    document.getElementById("registerAnotherBtn").addEventListener("click", () => {
+      registrationForm.reset();
+      document.getElementById("successState").classList.add("hidden");
+      registrationForm.classList.remove("hidden");
+    });
+
+    // =========================================================
+    // نظام كلمة مرور الأدمن والتحقق منها وتغييرها عبر Firestore
+    // =========================================================
+    async function getAdminPassword() {
+      try {
+        const docRef = doc(db, ...SETTINGS_DOC_PATH);
+        const snap = await getDoc(docRef);
+        if (snap.exists() && snap.data().password) {
+          return String(snap.data().password);
+        } else {
+          await setDoc(docRef, {
+            password: DEFAULT_ADMIN_PASSWORD,
+            updatedAt: serverTimestamp()
+          });
+          return DEFAULT_ADMIN_PASSWORD;
+        }
+      } catch (err) {
+        console.warn("Using fallback default password check:", err);
+        return DEFAULT_ADMIN_PASSWORD;
+      }
+    }
+
+    const adminLoginModal = document.getElementById("adminLoginModal");
+    const adminPasswordInput = document.getElementById("adminPasswordInput");
+
+    document.getElementById("hiddenAdminTrigger").addEventListener("click", () => {
+      adminPasswordInput.value = "";
+      adminLoginModal.classList.remove("hidden");
+      setTimeout(() => adminPasswordInput.focus(), 100);
+    });
+
+    document.getElementById("closeLoginModalBtn").addEventListener("click", () => {
+      adminLoginModal.classList.add("hidden");
+    });
+
+    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const enteredPass = adminPasswordInput.value.trim();
+      const verifyBtn = document.getElementById("verifyPassBtn");
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = "جاري التحقق...";
+
+      try {
+        const realPass = await getAdminPassword();
+        if (enteredPass === realPass) {
+          adminLoginModal.classList.add("hidden");
+          openAdminDashboard();
+          showToast("أهلاً بك في لوحة إحصائيات رجل بألف", "success");
+        } else {
+          showToast("كلمة المرور غير صحيحة!", "error");
+          adminPasswordInput.select();
+        }
+      } finally {
+        verifyBtn.disabled = false;
+        verifyBtn.textContent = "دخول إلى الإحصائيات";
+      }
+    });
+
+    // فتح لوحة الأدمن وإغلاقها
+    function openAdminDashboard() {
+      document.getElementById("publicView").classList.add("hidden");
+      document.getElementById("adminDashboard").classList.remove("hidden");
+      loadAllMembers();
+    }
+
+    document.getElementById("logoutAdminBtn").addEventListener("click", () => {
+      document.getElementById("adminDashboard").classList.add("hidden");
+      document.getElementById("publicView").classList.remove("hidden");
+      showToast("تم تسجيل الخروج من لوحة الإدارة", "info");
+    });
+
+    // تغيير كلمة المرور من داخل لوحة الأدمن
+    const changePassModal = document.getElementById("changePassModal");
+    document.getElementById("openChangePassBtn").addEventListener("click", () => {
+      document.getElementById("changePassForm").reset();
+      changePassModal.classList.remove("hidden");
+    });
+    document.getElementById("closeChangePassModalBtn").addEventListener("click", () => {
+      changePassModal.classList.add("hidden");
+    });
+
+    document.getElementById("changePassForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const newPass = document.getElementById("newAdminPass").value.trim();
+      const confirmPass = document.getElementById("confirmNewAdminPass").value.trim();
+
+      if (newPass.length < 4) {
+        showToast("يجب أن تتكون كلمة المرور من 4 أحرف/أرقام على الأقل.", "error");
+        return;
+      }
+      if (newPass !== confirmPass) {
+        showToast("كلمتا المرور غير متطابقتين!", "error");
+        return;
+      }
+
+      const saveBtn = document.getElementById("saveNewPassBtn");
+      saveBtn.disabled = true;
+      saveBtn.textContent = "جاري التحديث...";
+
+      try {
+        await setDoc(doc(db, ...SETTINGS_DOC_PATH), {
+          password: newPass,
+          updatedAt: serverTimestamp()
+        });
+        changePassModal.classList.add("hidden");
+        showToast("تم تغيير كلمة مرور الأدمن بنجاح!", "success");
+      } catch (err) {
+        console.error(err);
+        showToast("حدث خطأ أثناء حفظ كلمة المرور الجديدة.", "error");
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "حفظ كلمة المرور الجديدة";
+      }
+    });
+
+    // =========================================================
+    // جلب البيانات وتحليل الإحصائيات والرسوم البيانية
+    // =========================================================
+    async function loadAllMembers() {
+      const tbody = document.getElementById("membersTableBody");
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="8" class="py-10 text-center text-stone-400">
+            <i class="fa-solid fa-spinner fa-spin text-[#c89d54] text-xl ml-2"></i>
+            جاري تحميل البيانات من Firebase...
+          </td>
+        </tr>`;
+
+      try {
+        const q = query(collection(db, MEMBERS_COLLECTION), orderBy("createdAt", "desc"));
+        const snapshot = await getDocs(q);
+        allMembers = snapshot.docs.map((d) => {
+          const data = d.data();
+          let dateObj = null;
+          if (data.createdAt && typeof data.createdAt.toDate === "function") {
+            dateObj = data.createdAt.toDate();
+          } else if (data.createdAtClient) {
+            dateObj = new Date(data.createdAtClient);
+          }
+          return {
+            id: d.id,
+            fullName: data.fullName || "",
+            kunya: data.kunya || "",
+            phone: data.phone || "",
+            address: data.address || "",
+            category: data.category || "غير محدد",
+            studyOrWork: data.studyOrWork || "",
+            dateObj
+          };
+        });
+
+        updateKPIsAndCharts();
+        applyFilters();
+      } catch (error) {
+        console.error("Load Members Error:", error);
         tbody.innerHTML = `
           <tr>
-            <td colspan="10" class="py-8 text-center text-zinc-500">لا توجد سجلات مطابقة للبحث أو الفلتر.</td>
-          </tr>
-        `;
-        return;
+            <td colspan="8" class="py-10 text-center text-rose-400 font-bold">
+              تعذر جلب البيانات! تأكد من صلاحيات Firestore Rules في لوحة تحكم Firebase.
+            </td>
+          </tr>`;
       }
-
-      tbody.innerHTML = filtered.map((r, idx) => {
-        const missionsArr = Array.isArray(r.missions) ? r.missions : [];
-        const commList = Array.isArray(r.selectedCommittees) && r.selectedCommittees.length
-          ? r.selectedCommittees
-          : (r.committeeName ? r.committeeName.split('،').map((s) => s.trim()).filter(Boolean) : []);
-        const circleTeacherText = (r.quranCircle || r.quranTeacher)
-          ? `حلقة: ${escapeHtml(r.quranCircle || '-')} / أستاذ: ${escapeHtml(r.quranTeacher || '-')}`
-          : '-';
-        return `
-          <tr class="hover:bg-white/[0.03] transition">
-            <td class="py-3 px-3 text-zinc-500">${idx + 1}</td>
-            <td class="py-3 px-3">
-              <div class="font-bold text-zinc-100">${escapeHtml(r.fullName)}</div>
-              <div class="text-xs text-amber-300/80">${escapeHtml(r.nickname)}</div>
-            </td>
-            <td class="py-3 px-3 text-left font-mono text-xs" dir="ltr">${escapeHtml(r.phone)}</td>
-            <td class="py-3 px-3 text-zinc-300">${escapeHtml(r.address)}</td>
-            <td class="py-3 px-3">
-              <div class="font-bold text-xs text-zinc-200">${escapeHtml(r.statusType)}</div>
-              <div class="text-xs text-zinc-400">${escapeHtml(r.statusDetail)}</div>
-            </td>
-            <td class="py-3 px-3 text-xs text-emerald-300">${circleTeacherText}</td>
-            <td class="py-3 px-3 text-xs text-amber-200">${commList.length ? escapeHtml(commList.join(' ، ')) : '-'}</td>
-            <td class="py-3 px-3 text-xs text-zinc-200">${r.rawdaRole ? escapeHtml(r.rawdaRole) : '-'}</td>
-            <td class="py-3 px-3">
-              <div class="flex flex-wrap gap-1">
-                ${missionsArr.map((m) => `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/15 text-amber-300">${escapeHtml(m)}</span>`).join('')}
-              </div>
-            </td>
-            <td class="py-3 px-3">
-              <div class="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  data-id="${escapeHtml(r.id)}"
-                  class="edit-record-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 cursor-pointer"
-                >
-                  تعديل
-                </button>
-                <button
-                  type="button"
-                  data-id="${escapeHtml(r.id)}"
-                  class="delete-record-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-red-500/15 text-red-300 hover:bg-red-500/25 cursor-pointer"
-                >
-                  حذف
-                </button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      // فتح نافذة التعديل وتعبئة بيانات السجل
-      tbody.querySelectorAll('.edit-record-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-id');
-          openEditRecordModal(id);
-        });
-      });
-
-      tbody.querySelectorAll('.delete-record-btn').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          const id = btn.getAttribute('data-id');
-          records = records.filter((item) => item.id !== id);
-          localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(records));
-          if (db) {
-            db.collection('registrations').doc(id).delete().catch(() => {});
-          }
-          renderDashboard();
-          showToast('تم حذف السجل', 'info');
-        });
-      });
     }
 
-    // فتح نافذة تعديل سجل محدد وتعبئة حقوله الحالية
-    function openEditRecordModal(id) {
-      const target = records.find((item) => String(item.id) === String(id));
-      if (!target) {
-        showToast('تعذر العثور على السجل المطلوب تعديله.', 'error');
-        return;
-      }
-
-      document.getElementById('edit-record-id').value = target.id;
-      document.getElementById('edit-full-name').value = target.fullName || '';
-      document.getElementById('edit-nickname').value = target.nickname || '';
-      document.getElementById('edit-phone').value = target.phone || '';
-      document.getElementById('edit-address').value = target.address || '';
-      document.getElementById('edit-status-type').value = target.statusType || 'طالب';
-      document.getElementById('edit-status-detail').value = target.statusDetail || '';
-
-      const missionsList = Array.isArray(target.missions) ? target.missions : [];
-      document.getElementById('edit-mission-committee').checked = missionsList.includes('مساعد في لجنة');
-      document.getElementById('edit-mission-quran').checked = missionsList.includes('مساعد في دورة بالقرآن الكريم');
-      document.getElementById('edit-mission-general').checked = missionsList.includes('مشاركة / خدمة عامة في المسجد');
-
-      const existingCommittees = Array.isArray(target.selectedCommittees) && target.selectedCommittees.length
-        ? target.selectedCommittees
-        : (target.committeeName ? target.committeeName.split('،').map((s) => s.trim()).filter(Boolean) : []);
-
-      const allCommitteeNames = Array.from(new Set([...committees, ...existingCommittees]));
-      const editCommBox = document.getElementById('edit-multi-committees-box');
-      editCommBox.innerHTML = '';
-      allCommitteeNames.forEach((cName) => {
-        const isChecked = existingCommittees.includes(cName) ? 'checked' : '';
-        const lbl = document.createElement('label');
-        lbl.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-800 border border-white/10 text-xs font-bold text-zinc-200 cursor-pointer';
-        lbl.innerHTML = `
-          <input type="checkbox" value="${escapeHtml(cName)}" ${isChecked} class="edit-multi-committee-cb accent-amber-400 cursor-pointer" />
-          <span>${escapeHtml(cName)}</span>
-        `;
-        editCommBox.appendChild(lbl);
-      });
-
-      document.getElementById('edit-quran-circle').value = target.quranCircle || '';
-      document.getElementById('edit-quran-teacher').value = target.quranTeacher || '';
-      document.getElementById('edit-rawda-role').value = target.rawdaRole || '';
-
-      document.getElementById('edit-record-modal').classList.remove('hidden');
-    }
-
-    function closeEditRecordModal() {
-      document.getElementById('edit-record-modal').classList.add('hidden');
-    }
-
-    document.getElementById('close-edit-modal-btn').addEventListener('click', closeEditRecordModal);
-    document.getElementById('cancel-edit-modal-btn').addEventListener('click', closeEditRecordModal);
-
-    // حفظ التعديلات على السجل
-    document.getElementById('edit-record-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      const id = document.getElementById('edit-record-id').value;
-      const idx = records.findIndex((item) => String(item.id) === String(id));
-      if (idx === -1) {
-        showToast('لم يتم العثور على السجل.', 'error');
-        return;
-      }
-
-      const fullName = document.getElementById('edit-full-name').value.trim();
-      const nickname = document.getElementById('edit-nickname').value.trim();
-      const phone = document.getElementById('edit-phone').value.trim();
-      const address = document.getElementById('edit-address').value.trim();
-      const statusType = document.getElementById('edit-status-type').value;
-      const statusDetail = document.getElementById('edit-status-detail').value.trim();
-
-      const hasCommittee = document.getElementById('edit-mission-committee').checked;
-      const hasQuran = document.getElementById('edit-mission-quran').checked;
-      const hasGeneral = document.getElementById('edit-mission-general').checked;
-
-      const missions = [];
-      if (hasCommittee) missions.push('مساعد في لجنة');
-      if (hasQuran) missions.push('مساعد في دورة بالقرآن الكريم');
-      if (hasGeneral) missions.push('مشاركة / خدمة عامة في المسجد');
-
-      if (!fullName || !nickname || !phone || !address || !statusDetail) {
-        showToast('يرجى تعبئة جميع الحقول الأساسية المطلوبة.', 'error');
-        return;
-      }
-      if (!missions.length) {
-        showToast('يرجى اختيار مهمة واحدة على الأقل في المسجد.', 'error');
-        return;
-      }
-
-      const quranCircle = document.getElementById('edit-quran-circle').value.trim();
-      const quranTeacher = document.getElementById('edit-quran-teacher').value.trim();
-      if (hasQuran && (!quranCircle || !quranTeacher)) {
-        showToast('يرجى إدخال اسم الحلقة واسم الأستاذ لمهمة دورة القرآن الكريم.', 'error');
-        return;
-      }
-
-      const selectedCommittees = Array.from(document.querySelectorAll('.edit-multi-committee-cb:checked')).map((cb) => cb.value);
-      const rawdaRole = document.getElementById('edit-rawda-role').value.trim();
-
-      const updatedRecord = {
-        ...records[idx],
-        fullName,
-        nickname,
-        phone,
-        address,
-        statusType,
-        statusDetail,
-        missions,
-        selectedCommittees,
-        committeeName: selectedCommittees.join(' ، '),
-        quranCircle,
-        quranTeacher,
-        rawdaRole,
-        updatedAt: new Date().toISOString()
-      };
-
-      records[idx] = updatedRecord;
-      localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(records));
-
-      if (db) {
-        try {
-          await db.collection('registrations').doc(String(id)).set(updatedRecord, { merge: true });
-        } catch (err) {
-          console.warn('تعذر تحديث السجل في Firestore، تم حفظه محلياً:', err);
-        }
-      }
-
-      closeEditRecordModal();
-      renderDashboard();
-      showToast('تم حفظ التعديلات بنجاح.', 'success');
+    document.getElementById("refreshDataBtn").addEventListener("click", () => {
+      loadAllMembers();
+      showToast("تم تحديث البيانات", "info");
     });
+
+    function updateKPIsAndCharts() {
+      const total = allMembers.length;
+      document.getElementById("kpiTotal").textContent = total;
+
+      // مسجلين اليوم
+      const todayStr = new Date().toDateString();
+      const todayCount = allMembers.filter(
+        (m) => m.dateObj && m.dateObj.toDateString() === todayStr
+      ).length;
+      document.getElementById("kpiToday").textContent = todayCount;
+
+      // تصنيف الطلاب مقابل العاملين
+      let students = 0;
+      let workers = 0;
+      let both = 0;
+
+      allMembers.forEach((m) => {
+        if (m.category === "طالب") students++;
+        else if (m.category === "طالب ويعمل") both++;
+        else workers++;
+      });
+
+      const studentPercent = total > 0 ? Math.round(((students + both) / total) * 100) : 0;
+      document.getElementById("kpiStudents").textContent = `${studentPercent}%`;
+      document.getElementById("kpiStudentsSub").textContent = `${students} طالب • ${workers} عمل • ${both} مشترك`;
+
+      // أكثر منطقة تكراراً
+      const areaCounts = {};
+      allMembers.forEach((m) => {
+        const cleanArea = (m.address.split("-")[0] || m.address).trim();
+        if (cleanArea) {
+          areaCounts[cleanArea] = (areaCounts[cleanArea] || 0) + 1;
+        }
+      });
+
+      const sortedAreas = Object.entries(areaCounts).sort((a, b) => b[1] - a[1]);
+      if (sortedAreas.length > 0) {
+        document.getElementById("kpiTopArea").textContent = sortedAreas[0][0];
+        document.getElementById("kpiTopAreaSub").textContent = `${sortedAreas[0][1]} مسجلين من هذه المنطقة`;
+      } else {
+        document.getElementById("kpiTopArea").textContent = "-";
+        document.getElementById("kpiTopAreaSub").textContent = "لا توجد بيانات بعد";
+      }
+
+      // رسم بياني دائري للفئات بألوان اللوجو الذهبية والبرونزية
+      const ctxCat = document.getElementById("categoryChart").getContext("2d");
+      if (categoryChartInstance) categoryChartInstance.destroy();
+      categoryChartInstance = new Chart(ctxCat, {
+        type: "doughnut",
+        data: {
+          labels: ["طالب", "عمل / مهنة", "دراسة وعمل"],
+          datasets: [{
+            data: [students, workers, both],
+            backgroundColor: ["#c89d54", "#78716c", "#f3d79b"],
+            borderColor: "#0e0e11",
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { color: "#e7e5e4", font: { family: "Cairo", weight: "bold" } }
+            }
+          }
+        }
+      });
+
+      // رسم بياني شريطي لأكثر 6 مناطق
+      const top6Areas = sortedAreas.slice(0, 6);
+      const ctxArea = document.getElementById("areaChart").getContext("2d");
+      if (areaChartInstance) areaChartInstance.destroy();
+      areaChartInstance = new Chart(ctxArea, {
+        type: "bar",
+        data: {
+          labels: top6Areas.map((item) => item[0]),
+          datasets: [{
+            label: "عدد المسجلين",
+            data: top6Areas.map((item) => item[1]),
+            backgroundColor: "rgba(200, 157, 84, 0.78)",
+            borderColor: "#e5c17b",
+            borderWidth: 1,
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { stepSize: 1, color: "#a8a29e", font: { family: "Cairo" } },
+              grid: { color: "rgba(200, 157, 84, 0.08)" }
+            },
+            x: {
+              ticks: { color: "#e7e5e4", font: { family: "Cairo", weight: "bold" } },
+              grid: { display: false }
+            }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+    }
+
+    // البحث والفلترة في الجدول
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+
+    searchInput.addEventListener("input", applyFilters);
+    categoryFilter.addEventListener("change", applyFilters);
+
+    function applyFilters() {
+      const term = searchInput.value.trim().toLowerCase();
+      const cat = categoryFilter.value;
+
+      filteredMembers = allMembers.filter((m) => {
+        const matchesCat = cat === "ALL" || m.category === cat;
+        const matchesSearch =
+          !term ||
+          m.fullName.toLowerCase().includes(term) ||
+          m.kunya.toLowerCase().includes(term) ||
+          m.phone.toLowerCase().includes(term) ||
+          m.address.toLowerCase().includes(term) ||
+          m.studyOrWork.toLowerCase().includes(term);
+        return matchesCat && matchesSearch;
+      });
+
+      document.getElementById("filteredCountBadge").textContent = filteredMembers.length;
+      renderTable();
+    }
+
+    function formatArabicDate(dateObj) {
+      if (!dateObj) return "—";
+      return dateObj.toLocaleDateString("ar-EG", {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+      });
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("membersTableBody");
+
+      if (filteredMembers.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-10 text-center text-stone-400">
+              لا توجد نتائج مطابقة للبحث الحالي.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filteredMembers
+        .map((m, index) => {
+          const cleanPhone = m.phone.replace(/\D/g, "");
+          const waPhone = cleanPhone.startsWith("0") ? "963" + cleanPhone.slice(1) : cleanPhone;
+
+          return `
+            <tr class="hover:bg-stone-900/60 transition">
+              <td class="py-3.5 px-4 text-stone-400 font-bold">${index + 1}</td>
+              <td class="py-3.5 px-4 font-extrabold text-white whitespace-nowrap">${escapeHtml(m.fullName)}</td>
+              <td class="py-3.5 px-4 font-bold text-[#e5c17b] whitespace-nowrap">${escapeHtml(m.kunya)}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap" dir="ltr">
+                <a href="https://wa.me/${waPhone}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold">
+                  <i class="fa-brands fa-whatsapp"></i>
+                  <span>${escapeHtml(m.phone)}</span>
+                </a>
+              </td>
+              <td class="py-3.5 px-4 text-stone-300">${escapeHtml(m.address)}</td>
+              <td class="py-3.5 px-4">
+                <span class="inline-block text-[11px] px-2 py-0.5 rounded-md bg-stone-900 text-[#e5c17b] border border-[#c89d54]/30 ml-1.5 font-bold">${escapeHtml(m.category)}</span>
+                <span class="text-stone-200">${escapeHtml(m.studyOrWork)}</span>
+              </td>
+              <td class="py-3.5 px-4 text-stone-400 text-xs whitespace-nowrap">${formatArabicDate(m.dateObj)}</td>
+              <td class="py-3.5 px-4 text-center">
+                <button
+                  type="button"
+                  data-id="${m.id}"
+                  data-name="${escapeHtml(m.fullName)}"
+                  class="delete-member-btn p-2 rounded-lg text-stone-400 hover:text-rose-400 hover:bg-rose-950/50 transition cursor-pointer"
+                  title="حذف السجل"
+                >
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      // ربط أزرار الحذف
+      document.querySelectorAll(".delete-member-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pendingDeleteId = btn.dataset.id;
+          document.getElementById("deleteTargetText").textContent =
+            `هل أنت متأكد من حذف بيانات (${btn.dataset.name}) نهائياً؟`;
+          document.getElementById("deleteConfirmModal").classList.remove("hidden");
+        });
+      });
+    }
 
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    // =========================================================================
-    // 6. أحداث الأدمن: الدخول، كلمة السر، الإعدادات، التصدير
-    // =========================================================================
-    document.getElementById('open-admin-modal-btn').addEventListener('click', () => {
-      document.getElementById('admin-password-input').value = '';
-      document.getElementById('admin-login-modal').classList.remove('hidden');
+    // تأكيد حذف السجل من Firestore
+    document.getElementById("cancelDeleteBtn").addEventListener("click", () => {
+      pendingDeleteId = null;
+      document.getElementById("deleteConfirmModal").classList.add("hidden");
     });
 
-    document.getElementById('close-admin-login-btn').addEventListener('click', () => {
-      document.getElementById('admin-login-modal').classList.add('hidden');
+    document.getElementById("confirmDeleteBtn").addEventListener("click", async () => {
+      if (!pendingDeleteId) return;
+      const btn = document.getElementById("confirmDeleteBtn");
+      btn.disabled = true;
+      btn.textContent = "جاري الحذف...";
+
+      try {
+        await deleteDoc(doc(db, MEMBERS_COLLECTION, pendingDeleteId));
+        allMembers = allMembers.filter((m) => m.id !== pendingDeleteId);
+        updateKPIsAndCharts();
+        applyFilters();
+        showToast("تم حذف السجل بنجاح", "success");
+      } catch (err) {
+        console.error(err);
+        showToast("فشل حذف السجل من القاعدة.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "نعم، احذف";
+        pendingDeleteId = null;
+        document.getElementById("deleteConfirmModal").classList.add("hidden");
+      }
     });
 
-    document.getElementById('confirm-admin-login-btn').addEventListener('click', async () => {
-      const entered = document.getElementById('admin-password-input').value;
-      if (entered !== getAdminPassword()) {
-        showToast('كلمة المرور غير صحيحة.', 'error');
+    // =========================================================
+    // تصدير ملف Excel (.xlsx) احترافي
+    // =========================================================
+    document.getElementById("exportExcelBtn").addEventListener("click", () => {
+      if (filteredMembers.length === 0) {
+        showToast("لا توجد بيانات لتصديرها حالياً.", "info");
         return;
       }
-      document.getElementById('admin-login-modal').classList.add('hidden');
-      document.getElementById('public-view').classList.add('hidden');
-      document.getElementById('admin-dashboard').classList.remove('hidden');
-      await loadRecords();
-      renderDashboard();
-    });
 
-    document.getElementById('exit-admin-btn').addEventListener('click', () => {
-      document.getElementById('admin-dashboard').classList.add('hidden');
-      document.getElementById('public-view').classList.remove('hidden');
-    });
-
-    // الإعدادات واللجان
-    document.getElementById('toggle-settings-btn').addEventListener('click', () => {
-      document.getElementById('settings-panel').classList.toggle('hidden');
-    });
-
-    document.getElementById('close-settings-btn').addEventListener('click', () => {
-      document.getElementById('settings-panel').classList.add('hidden');
-    });
-
-    document.getElementById('add-committee-btn').addEventListener('click', () => {
-      const input = document.getElementById('new-committee-input');
-      const name = input.value.trim();
-      if (!name) {
-        showToast('اكتب اسم اللجنة أولاً.', 'error');
-        return;
-      }
-      if (committees.includes(name)) {
-        showToast('هذه اللجنة موجودة مسبقاً.', 'info');
-        return;
-      }
-      saveCommittees([...committees, name]);
-      input.value = '';
-      showToast('تمت إضافة اللجنة بنجاح.', 'success');
-    });
-
-    document.getElementById('save-logo-btn').addEventListener('click', () => {
-      const url = document.getElementById('logo-url-input').value.trim();
-      if (!url) {
-        showToast('أدخل رابط اللوجو أولاً.', 'error');
-        return;
-      }
-      localStorage.setItem(STORAGE_KEYS.LOGO_URL, url);
-      document.getElementById('site-logo').src = url;
-      document.getElementById('admin-logo-preview').src = url;
-      showToast('تم تحديث اللوجو بنجاح.', 'success');
-    });
-
-    // تغيير كلمة سر الأدمن
-    document.getElementById('change-password-btn').addEventListener('click', () => {
-      document.getElementById('new-pass-1').value = '';
-      document.getElementById('new-pass-2').value = '';
-      document.getElementById('change-password-modal').classList.remove('hidden');
-    });
-
-    document.getElementById('cancel-new-pass-btn').addEventListener('click', () => {
-      document.getElementById('change-password-modal').classList.add('hidden');
-    });
-
-    document.getElementById('save-new-pass-btn').addEventListener('click', () => {
-      const p1 = document.getElementById('new-pass-1').value;
-      const p2 = document.getElementById('new-pass-2').value;
-      if (!p1 || p1.length < 4) {
-        showToast('كلمة المرور يجب أن تكون 4 أحرف على الأقل.', 'error');
-        return;
-      }
-      if (p1 !== p2) {
-        showToast('كلمتا المرور غير متطابقتين.', 'error');
-        return;
-      }
-      localStorage.setItem(STORAGE_KEYS.ADMIN_PASS, p1);
-      document.getElementById('change-password-modal').classList.add('hidden');
-      showToast('تم تغيير كلمة المرور بنجاح.', 'success');
-    });
-
-    // البحث والفلترة وحذف الكل
-    document.getElementById('search-input').addEventListener('input', renderTable);
-    document.getElementById('filter-mission').addEventListener('change', renderTable);
-
-    document.getElementById('clear-all-btn').addEventListener('click', () => {
-      if (!records.length) return;
-      records = [];
-      localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify([]));
-      renderDashboard();
-      showToast('تم مسح جميع السجلات المحلية.', 'info');
-    });
-
-    // تصدير Excel
-    document.getElementById('export-excel-btn').addEventListener('click', () => {
-      if (!records.length) {
-        showToast('لا توجد بيانات لتصديرها.', 'info');
-        return;
-      }
-      const rows = records.map((r, i) => ({
-        '#': i + 1,
-        'الاسم': r.fullName,
-        'الكنية': r.nickname,
-        'الهاتف': r.phone,
-        'العنوان': r.address,
-        'الدراسة أو العمل': r.statusType,
-        'التفاصيل': r.statusDetail,
-        'مهمتك في المسجد': Array.isArray(r.missions) ? r.missions.join(' + ') : '',
-        'اللجان': Array.isArray(r.selectedCommittees) && r.selectedCommittees.length ? r.selectedCommittees.join(' ، ') : (r.committeeName || ''),
-        'دوره في مسجد الروضة': r.rawdaRole || '',
-        'اسم الحلقة': r.quranCircle || '',
-        'اسم الأستاذ': r.quranTeacher || ''
+      const rows = filteredMembers.map((m, idx) => ({
+        "الرقم": idx + 1,
+        "الاسم": m.fullName,
+        "الكنية (أبو فلان)": m.kunya,
+        "رقم الهاتف": m.phone,
+        "عنوان المنزل": m.address,
+        "التصنيف": m.category,
+        "الدراسة أو العمل": m.studyOrWork,
+        "تاريخ التسجيل": formatArabicDate(m.dateObj)
       }));
-      const ws = XLSX.utils.json_to_sheet(rows);
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'الإحصائيات');
-      XLSX.writeFile(wb, 'ihsaat_rajul_alf.xlsx');
-      showToast('تم تصدير ملف Excel بنجاح.', 'success');
+
+      const worksheet = XLSX.utils.json_to_sheet(rows);
+      worksheet["!cols"] = [
+        { wch: 7 },
+        { wch: 22 },
+        { wch: 18 },
+        { wch: 16 },
+        { wch: 28 },
+        { wch: 14 },
+        { wch: 30 },
+        { wch: 16 }
+      ];
+
+      const workbook = XLSX.utils.book_new();
+      workbook.Workbook = { Views: [{ RTL: true }] };
+      XLSX.utils.book_append_sheet(workbook, worksheet, "إحصائيات رجل بألف");
+
+      const fileName = `احصائيات_رجل_بألف_${new Date().toISOString().slice(0, 10)}.xlsx`;
+      XLSX.writeFile(workbook, fileName);
+      showToast("تم تصدير ملف Excel بنجاح!", "success");
     });
 
-    // طباعة / PDF
-    document.getElementById('export-pdf-btn').addEventListener('click', () => {
-      window.print();
-    });
+    // =========================================================
+    // تصدير ملف PDF (.pdf) منسق باللغة العربية دون تقطيع حروف
+    // =========================================================
+    document.getElementById("exportPdfBtn").addEventListener("click", async () => {
+      if (filteredMembers.length === 0) {
+        showToast("لا توجد بيانات لتصديرها حالياً.", "info");
+        return;
+      }
 
-    // تشغيل التهيئة الأولية
-    window.addEventListener('DOMContentLoaded', () => {
-      loadCommittees();
-      loadLogo();
-      loadRecords();
-      updateMissionUI();
+      showToast("جاري تجهيز ملف PDF عربي منسق...", "info");
+
+      const wrapper = document.getElementById("pdfExportWrapper");
+      const todayFormatted = new Date().toLocaleDateString("ar-EG", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+
+      const tableRowsHtml = filteredMembers
+        .map(
+          (m, idx) => `
+          <tr style="background-color: ${idx % 2 === 0 ? "#ffffff" : "#f8fafc"}; border-bottom: 1px solid #e2e8f0;">
+            <td style="padding: 9px 10px; font-weight: bold; text-align: center;">${idx + 1}</td>
+            <td style="padding: 9px 10px; font-weight: 700;">${escapeHtml(m.fullName)}</td>
+            <td style="padding: 9px 10px; color: #b45309; font-weight: 700;">${escapeHtml(m.kunya)}</td>
+            <td style="padding: 9px 10px; direction: ltr; text-align: right;">${escapeHtml(m.phone)}</td>
+            <td style="padding: 9px 10px;">${escapeHtml(m.address)}</td>
+            <td style="padding: 9px 10px;">(${escapeHtml(m.category)}) ${escapeHtml(m.studyOrWork)}</td>
+            <td style="padding: 9px 10px; font-size: 11px; color: #475569;">${formatArabicDate(m.dateObj)}</td>
+          </tr>
+        `
+        )
+        .join("");
+
+      wrapper.innerHTML = `
+        <div style="border-bottom: 3px solid #c89d54; padding-bottom: 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h1 style="margin: 0; font-size: 24px; font-weight: 900; color: #09090b;">تقرير إحصائيات رجل بألف (1=1000)</h1>
+            <p style="margin: 4px 0 0; font-size: 13px; color: #57534e;">تاريخ التصدير: ${todayFormatted}</p>
+          </div>
+          <div style="background: #fdf8ee; border: 1px solid #c89d54; padding: 10px 18px; border-radius: 12px; text-align: center;">
+            <div style="font-size: 11px; color: #9e7634; font-weight: bold;">إجمالي الأسماء</div>
+            <div style="font-size: 22px; font-weight: 900; color: #78551d;">${filteredMembers.length}</div>
+          </div>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 12px; text-align: right;">
+          <thead>
+            <tr style="background-color: #09090b; color: #f3d79b;">
+              <th style="padding: 10px; text-align: center;">#</th>
+              <th style="padding: 10px;">الاسم</th>
+              <th style="padding: 10px;">الكنية</th>
+              <th style="padding: 10px;">رقم الهاتف</th>
+              <th style="padding: 10px;">عنوان المنزل</th>
+              <th style="padding: 10px;">الدراسة أو العمل</th>
+              <th style="padding: 10px;">التاريخ</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${tableRowsHtml}
+          </tbody>
+        </table>
+      `;
+
+      const opt = {
+        margin: [10, 10, 10, 10],
+        filename: `تقرير_رجل_بألف_${new Date().toISOString().slice(0, 10)}.pdf`,
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: "mm", format: "a4", orientation: "landscape" }
+      };
+
+      try {
+        await html2pdf().set(opt).from(wrapper).save();
+        showToast("تم تحميل ملف PDF بنجاح!", "success");
+      } catch (err) {
+        console.error("PDF Export Error:", err);
+        showToast("حدث خطأ أثناء إنشاء ملف PDF.", "error");
+      }
     });
   </script>
 </body>
-</html>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إحصائيات رجل بألف | بوابة التسجيل والإدارة</title>
+
+  <!-- الخطوط العربية الحديثة (Cairo & Tajawal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- مكتبة Tailwind CSS للتصميم المتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- مكتبة الأيقونات Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- مكتبة الرسوم البيانية Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- مكتبة تصدير Excel (SheetJS) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- مكتبة تصدير PDF مع دعم كامل للغة العربية (html2pdf) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#050505',
+              card: '#0c0c0e',
+              surface: '#141418',
+              gold: '#c89d54',
+              goldLight: '#e5c17b',
+              goldDark: '#9e7634',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #050505;
+      color: #f5f5f4;
+      overflow-x: hidden;
+    }
+
+    /* خلفية فاخرة مستوحاة من اللوجو الأسود والذهبي البرونزي */
+    .hero-pattern {
+      background-color: #050505;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(200, 157, 84, 0.16), transparent 46%),
+        radial-gradient(circle at 88% 85%, rgba(158, 118, 52, 0.10), transparent 42%),
+        linear-gradient(180deg, #050505 0%, #0a0a0c 55%, #050505 100%);
+    }
+
+    .glass-card {
+      background: rgba(14, 14, 17, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(200, 157, 84, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f3d79b 0%, #c89d54 50%, #9e7634 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-gradient-btn {
+      background: linear-gradient(135deg, #d8b068 0%, #b5883e 100%);
+      color: #09090b;
+    }
+
+    .gold-gradient-btn:hover {
+      background: linear-gradient(135deg, #e5c17b 0%, #c89d54 100%);
+    }
+
+    .input-field {
+      background-color: rgba(8, 8, 10, 0.95);
+      border: 1px solid rgba(200, 157, 84, 0.22);
+      transition: all 0.25s ease;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: #c89d54;
+      box-shadow: 0 0 0 3px rgba(200, 157, 84, 0.18);
+    }
+
+    /* تخصيص شريط التمرير */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070709;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3f321d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c89d54;
+    }
+  </style>
+</head>
+<body class="hero-pattern min-h-screen flex flex-col justify-between selection:bg-[#c89d54] selection:text-black">
+
+  <!-- إشعار عائم (Toast Notification) -->
+  <div id="toastContainer" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- ========================================================= -->
+  <!-- 1. واجهة التسجيل العامة (Public Registration View)          -->
+  <!-- ========================================================= -->
+  <main id="publicView" class="w-full max-w-2xl mx-auto px-4 pt-7 pb-12 sm:pt-10">
+
+    <!-- الترويسة والشعار المطابق لهوية 1=1000 -->
+    <header class="text-center mb-8">
+      <!-- إطار الشعار الفاخر بالأسود والذهبي -->
+      <div class="relative inline-flex items-center justify-center w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-[#050505] p-1.5 shadow-[0_0_40px_rgba(200,157,84,0.22)] border-2 border-[#c89d54]/60 mb-5 overflow-hidden">
+        <img
+          id="brandLogoImg"
+          src="logo.png"
+          alt="شعار رجل بألف 1=1000"
+          class="w-full h-full object-contain rounded-2xl bg-[#050505]"
+          onerror="this.style.display='none'; document.getElementById('defaultLogoSvg').style.display='flex';"
+        />
+        <!-- شعار SVG مصمم خصيصاً ليطابق درع 1=1000 والجبال والبيت الشعري -->
+        <div id="defaultLogoSvg" style="display:none;" class="w-full h-full rounded-2xl bg-[#050505] flex-col items-center justify-center text-center p-2">
+          <svg class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="shieldGold" x1="25" y1="15" x2="175" y2="185" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F3D79B"/>
+                <stop offset="50%" stop-color="#C89D54"/>
+                <stop offset="100%" stop-color="#8C6426"/>
+              </linearGradient>
+            </defs>
+            <!-- درع اللوجو -->
+            <path d="M100 14L162 38V92C162 138 135 171 100 185C65 171 38 138 38 92V38L100 14Z" fill="#09090B" stroke="url(#shieldGold)" stroke-width="5"/>
+            <!-- قمم الجبال -->
+            <path d="M52 108L82 64L102 88L124 54L148 108H52Z" fill="#1C1917" stroke="#57534E" stroke-width="1.5"/>
+            <path d="M72 108L100 68L128 108H72Z" fill="#292524"/>
+            <!-- رقم 1=1000 بالذهبي -->
+            <text x="100" y="136" text-anchor="middle" fill="url(#shieldGold)" font-family="Cairo, sans-serif" font-weight="900" font-size="30" letter-spacing="1">1=1000</text>
+            <!-- شعار رجل بألف -->
+            <text x="100" y="156" text-anchor="middle" fill="#D6C3A3" font-family="Cairo, sans-serif" font-weight="700" font-size="11">رَجُلٌ بِأَلْف</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#c89d54]/10 border border-[#c89d54]/35 text-[#e5c17b] text-xs font-bold mb-3">
+        <span class="w-2 h-2 rounded-full bg-[#c89d54] animate-pulse"></span>
+        <span>1 = 1000 | بوابة التسجيل والإحصاء</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight">
+        إحصائيات <span class="gold-gradient-text">رجل بألف</span>
+      </h1>
+
+      <!-- بيت الشعر الموجود في الشعار -->
+      <p class="text-[#d6b984] font-bold text-sm sm:text-base mt-2.5 tracking-wide">
+        «وَإِذَا كَانَتِ النُّفُوسُ كِبَاراً... تَعِبَتْ فِي مُرَادِهَا الأَجْسَامُ»
+      </p>
+      <p class="text-stone-400 text-xs sm:text-sm mt-1.5 max-w-md mx-auto">
+        سجّل بياناتك بدقة للانضمام إلى قاعدة بيانات الشباب
+      </p>
+    </header>
+
+    <!-- بطاقة نموذج التسجيل -->
+    <section id="formCard" class="glass-card rounded-3xl p-6 sm:p-8">
+      <form id="registrationForm" class="space-y-5" novalidate>
+
+        <!-- الاسم والكنية في صف واحد على الشاشات المتوسطة -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="fullName" class="block text-sm font-bold text-stone-200 mb-2">
+              <i class="fa-solid fa-user text-[#c89d54] ml-1.5"></i>
+              الاسم <span class="text-rose-400">*</span>
+            </label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              required
+              placeholder="مثال: محمد أحمد"
+              class="input-field w-full rounded-2xl px-4 py-3.5 text-white placeholder-stone-600 text-sm sm:text-base"
+            />
+          </div>
+
+          <div>
+            <l
