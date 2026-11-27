@@ -805,7 +805,14 @@
         showToast("تم إرسال وتسجيل البيانات بنجاح!", "success");
       } catch (error) {
         console.error("Firestore Save Error:", error);
-        showToast("تعذر الحفظ! تأكد من تفعيل Firestore وقواعد القراءة/الكتابة.", "error");
+        const errCode = error?.code || "";
+        if (errCode.includes("permission-denied")) {
+          showToast("مرفوض (permission-denied): عدّل Firestore Rules إلى allow read, write: if true; ثم اضغط Publish.", "error");
+        } else if (errCode.includes("not-found") || errCode.includes("failed-precondition")) {
+          showToast("قاعدة Firestore غير منشأة بعد: أنشئ Firestore Database من لوحة Firebase.", "error");
+        } else {
+          showToast(`تعذر الحفظ (${errCode || "خطأ اتصال"}): تأكد من تفعيل Firestore وقواعد القراءة/الكتابة.`, "error");
+        }
       } finally {
         submitBtn.disabled = false;
         submitBtnText.textContent = "إرسال البيانات";
