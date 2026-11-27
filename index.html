@@ -5,24 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>إحصائيات رجل بألف | بوابة التسجيل والإدارة</title>
 
-  <!-- الخطوط العربية الحديثة -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-
-  <!-- SheetJS (Excel) -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-
-  <!-- html2pdf -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
   <script>
@@ -116,19 +106,15 @@
 </head>
 <body class="hero-pattern min-h-screen flex flex-col justify-between selection:bg-[#c89d54] selection:text-black">
 
-  <!-- إشعار عائم -->
   <div id="toastContainer" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
 
-  <!-- ========================================================= -->
-  <!-- 1. واجهة التسجيل العامة                                  -->
-  <!-- ========================================================= -->
   <main id="publicView" class="w-full max-w-2xl mx-auto px-4 pt-7 pb-12 sm:pt-10">
 
     <header class="text-center mb-8">
       <div class="relative inline-flex items-center justify-center w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-[#050505] p-1.5 shadow-[0_0_40px_rgba(200,157,84,0.22)] border-2 border-[#c89d54]/60 mb-5 overflow-hidden">
         <img
           id="brandLogoImg"
-          src="https://placehold.co/320x320/09090b/e5c17b?text=1=1000"
+          src="logo.png"
           alt="شعار رجل بألف 1=1000"
           class="w-full h-full object-contain rounded-2xl bg-[#050505]"
           onerror="this.style.display='none'; document.getElementById('defaultLogoSvg').style.display='flex';"
@@ -171,7 +157,6 @@
     <section id="formCard" class="glass-card rounded-3xl p-6 sm:p-8">
       <form id="registrationForm" class="space-y-5" novalidate>
 
-        <!-- الاسم والكنية -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label for="fullName" class="block text-sm font-bold text-stone-200 mb-2">
@@ -204,7 +189,6 @@
           </div>
         </div>
 
-        <!-- رقم الهاتف -->
         <div>
           <label for="phone" class="block text-sm font-bold text-stone-200 mb-2">
             <i class="fa-solid fa-phone-flip text-[#c89d54] ml-1.5"></i>
@@ -221,7 +205,6 @@
           />
         </div>
 
-        <!-- عنوان المنزل -->
         <div>
           <label for="address" class="block text-sm font-bold text-stone-200 mb-2">
             <i class="fa-solid fa-location-dot text-[#e5c17b] ml-1.5"></i>
@@ -237,7 +220,6 @@
           />
         </div>
 
-        <!-- الدراسة أو العمل -->
         <div>
           <label for="studyOrWork" class="block text-sm font-bold text-stone-200 mb-2">
             <i class="fa-solid fa-briefcase text-[#c89d54] ml-1.5"></i>
@@ -274,11 +256,11 @@
             <span class="text-[11px] text-stone-400">اختر مهمة واحدة على الأقل (يمكن اختيار أكثر من واحدة)</span>
           </div>
 
-          <!-- 1) حلقته وأستاذه -->
+          <!-- 1) ملتزم بدورة القرآن الكريم -->
           <div class="rounded-xl border border-stone-800 bg-stone-900/60 p-3.5 space-y-3">
             <label class="flex items-center gap-2.5 cursor-pointer select-none">
               <input type="checkbox" id="taskHalaqa" class="w-4 h-4 accent-[#c89d54] rounded cursor-pointer" />
-              <span class="text-sm font-bold text-white">مساعد في دورة بالقرآن الكريم (حلقته وأستاذه)</span>
+              <span class="text-sm font-bold text-white">ملتزم بدورة القرآن الكريم (حلقته وأستاذه)</span>
             </label>
 
             <div id="halaqaFields" class="hidden grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -307,20 +289,32 @@
             </div>
           </div>
 
-          <!-- 2) مساعدة في اللجان (متعدد الاختيار) -->
+          <!-- 2) مساعد في لجنة أو أكثر + ما دورك في هذه اللجنة -->
           <div class="rounded-xl border border-stone-800 bg-stone-900/60 p-3.5 space-y-3">
             <label class="flex items-center gap-2.5 cursor-pointer select-none">
               <input type="checkbox" id="taskCommittees" class="w-4 h-4 accent-[#c89d54] rounded cursor-pointer" />
               <span class="text-sm font-bold text-white">مساعد في لجنة أو أكثر من اللجان</span>
             </label>
 
-            <div id="committeesFields" class="hidden space-y-2 pt-1">
+            <div id="committeesFields" class="hidden space-y-3 pt-1">
               <div class="text-xs text-stone-300 font-bold">اختر اللجان التي تساعد فيها:</div>
               <div id="committeesCheckboxList" class="flex flex-wrap gap-2"></div>
+
+              <div id="committeeRoleBox" class="hidden pt-1">
+                <label for="committeeRoleInput" class="block text-xs font-bold text-[#e5c17b] mb-1">
+                  ما دورك في هذه اللجنة؟ <span class="text-rose-400">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="committeeRoleInput"
+                  placeholder="اكتب دورك في اللجنة المختارة..."
+                  class="input-field w-full rounded-xl px-3.5 py-2.5 text-white placeholder-stone-600 text-sm"
+                />
+              </div>
             </div>
           </div>
 
-          <!-- 3) دوره في مسجد الروضة -->
+          <!-- 3) دوره في مسجد الروضة (يكتبه بنفسه دون أمثلة جاهزة) -->
           <div class="rounded-xl border border-stone-800 bg-stone-900/60 p-3.5 space-y-2.5">
             <label class="flex items-center gap-2.5 cursor-pointer select-none">
               <input type="checkbox" id="taskRawdaRole" class="w-4 h-4 accent-[#c89d54] rounded cursor-pointer" />
@@ -331,14 +325,9 @@
               <input
                 type="text"
                 id="rawdaRoleInput"
-                placeholder="مثال: أستاذ مساعد، أستاذ حلقة، توزيع مصنفات..."
+                placeholder="اكتب دورك في مسجد الروضة..."
                 class="input-field w-full rounded-xl px-3.5 py-2.5 text-white placeholder-stone-600 text-sm"
               />
-              <div class="flex flex-wrap gap-1.5 mt-2">
-                <button type="button" data-role-example="أستاذ مساعد" class="role-example-btn text-[11px] px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-[#e5c17b] font-bold cursor-pointer">+ أستاذ مساعد</button>
-                <button type="button" data-role-example="أستاذ حلقة" class="role-example-btn text-[11px] px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-[#e5c17b] font-bold cursor-pointer">+ أستاذ حلقة</button>
-                <button type="button" data-role-example="توزيع مصنفات" class="role-example-btn text-[11px] px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-[#e5c17b] font-bold cursor-pointer">+ توزيع مصنفات</button>
-              </div>
             </div>
           </div>
         </div>
@@ -377,9 +366,6 @@
     </section>
   </main>
 
-  <!-- ========================================================= -->
-  <!-- 2. لوحة تحكم الأدمن والإحصائيات                          -->
-  <!-- ========================================================= -->
   <section id="adminDashboard" class="hidden w-full max-w-7xl mx-auto px-4 pt-6 pb-16">
 
     <div class="glass-card rounded-3xl p-4 sm:p-6 mb-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
@@ -432,7 +418,6 @@
       </div>
     </div>
 
-    <!-- بطاقات KPIs -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-6">
       <div class="glass-card rounded-2xl p-4 sm:p-5 border-r-4 border-r-[#c89d54]">
         <div class="flex items-center justify-between text-stone-400 text-xs sm:text-sm font-bold mb-1">
@@ -471,7 +456,6 @@
       </div>
     </div>
 
-    <!-- الرسوم البيانية -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
       <div class="glass-card rounded-3xl p-5">
         <h3 class="text-base font-extrabold text-white mb-4 flex items-center gap-2">
@@ -494,7 +478,6 @@
       </div>
     </div>
 
-    <!-- جدول البيانات -->
     <div class="glass-card rounded-3xl p-5 sm:p-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
         <div>
@@ -555,9 +538,6 @@
     </div>
   </section>
 
-  <!-- ========================================================= -->
-  <!-- 3. التذييل وزر الأدمن                                      -->
-  <!-- ========================================================= -->
   <footer class="w-full py-6 px-4 text-center border-t border-stone-900/90">
     <div class="max-w-2xl mx-auto flex flex-col items-center justify-center gap-2">
       <p class="text-xs text-stone-600">
@@ -567,7 +547,7 @@
         id="hiddenAdminTrigger"
         type="button"
         title="دخول الإدارة"
-        class="text-[11px] text-stone-700 hover:text-[#c89d54] transition-colors duration-300 px-3 py-1 rounded-lg select-none cursor-pointer"
+        class="text-[11px] text-stone-800 hover:text-[#c89d54] transition-colors duration-300 px-3 py-1 rounded-lg select-none cursor-pointer"
       >
         أدمن
       </button>
@@ -744,8 +724,13 @@
         </div>
 
         <div>
+          <label class="block text-xs font-bold text-stone-300 mb-1">دوره في اللجنة</label>
+          <input type="text" id="editCommitteeRole" placeholder="اكتب دورك في اللجنة..." class="input-field w-full rounded-xl px-3.5 py-2.5 text-white text-sm" />
+        </div>
+
+        <div>
           <label class="block text-xs font-bold text-stone-300 mb-1">دوره في مسجد الروضة</label>
-          <input type="text" id="editRawdaRole" placeholder="مثال: أستاذ مساعد، أستاذ حلقة، توزيع مصنفات" class="input-field w-full rounded-xl px-3.5 py-2.5 text-white text-sm" />
+          <input type="text" id="editRawdaRole" placeholder="اكتب دوره في مسجد الروضة..." class="input-field w-full rounded-xl px-3.5 py-2.5 text-white text-sm" />
         </div>
 
         <button type="submit" id="saveEditMemberBtn" class="gold-gradient-btn w-full py-3 rounded-xl font-black text-sm transition cursor-pointer">
@@ -776,7 +761,6 @@
 
   <div id="pdfExportWrapper" style="position: fixed; left: -9999px; top: 0; width: 1200px; background: #ffffff; color: #111827; padding: 32px; direction: rtl; font-family: 'Cairo', sans-serif;"></div>
 
-  <!-- Firebase & Local Fallback Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -804,13 +788,8 @@
       measurementId: "G-X44K9TMLKV"
     };
 
-    let db = null;
-    try {
-      const app = initializeApp(firebaseConfig);
-      db = getFirestore(app);
-    } catch (e) {
-      console.warn("Firebase init fallback to local mode:", e);
-    }
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
     const MEMBERS_COLLECTION = "rajul_bialf_members";
     const SETTINGS_DOC_PATH = ["rajul_bialf_settings", "admin_config"];
@@ -818,13 +797,6 @@
     const COMMITTEES_DOC_PATH = ["rajul_bialf_settings", "committees"];
     const DEFAULT_ADMIN_PASSWORD = "123456";
     const DEFAULT_COMMITTEES = ["لجنة التنظيم", "لجنة الإعلام", "لجنة الدعوة", "لجنة الخدمات"];
-
-    const LOCAL_KEYS = {
-      MEMBERS: "preview_rajul_bialf_members_v1",
-      COMMITTEES: "preview_rajul_bialf_committees_v1",
-      PASS: "preview_rajul_bialf_pass_v1",
-      LOGO: "preview_rajul_bialf_logo_v1"
-    };
 
     let selectedCategory = "طالب";
     let committeesList = [...DEFAULT_COMMITTEES];
@@ -836,75 +808,35 @@
 
     document.getElementById("currentYear").textContent = new Date().getFullYear();
 
-    function getLocalMembers() {
-      try {
-        const raw = localStorage.getItem(LOCAL_KEYS.MEMBERS);
-        return raw ? JSON.parse(raw) : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function saveLocalMembers(list) {
-      localStorage.setItem(LOCAL_KEYS.MEMBERS, JSON.stringify(list));
-    }
-
     async function loadSavedBrandLogo() {
-      const localLogo = localStorage.getItem(LOCAL_KEYS.LOGO);
-      if (localLogo) {
-        const img = document.getElementById("brandLogoImg");
-        img.src = localLogo;
-        img.style.display = "block";
-        document.getElementById("defaultLogoSvg").style.display = "none";
-      }
-      if (!db) return;
       try {
         const logoSnap = await getDoc(doc(db, ...LOGO_DOC_PATH));
         if (logoSnap.exists() && logoSnap.data().dataUrl) {
           const img = document.getElementById("brandLogoImg");
+          const fallback = document.getElementById("defaultLogoSvg");
           img.src = logoSnap.data().dataUrl;
           img.style.display = "block";
-          document.getElementById("defaultLogoSvg").style.display = "none";
-          localStorage.setItem(LOCAL_KEYS.LOGO, logoSnap.data().dataUrl);
+          fallback.style.display = "none";
         }
       } catch (err) {
-        console.warn("Logo fetch fallback:", err);
+        console.warn("Logo fetch skipped:", err);
       }
     }
     loadSavedBrandLogo();
 
     async function loadCommittees() {
       try {
-        const localCom = JSON.parse(localStorage.getItem(LOCAL_KEYS.COMMITTEES) || "null");
-        if (Array.isArray(localCom) && localCom.length) committeesList = localCom;
-      } catch {}
-
-      if (db) {
-        try {
-          const snap = await getDoc(doc(db, ...COMMITTEES_DOC_PATH));
-          if (snap.exists() && Array.isArray(snap.data().items) && snap.data().items.length > 0) {
-            committeesList = snap.data().items;
-            localStorage.setItem(LOCAL_KEYS.COMMITTEES, JSON.stringify(committeesList));
-          } else {
-            await setDoc(doc(db, ...COMMITTEES_DOC_PATH), { items: committeesList });
-          }
-        } catch (err) {
-          console.warn("Committees fallback:", err);
+        const snap = await getDoc(doc(db, ...COMMITTEES_DOC_PATH));
+        if (snap.exists() && Array.isArray(snap.data().items) && snap.data().items.length > 0) {
+          committeesList = snap.data().items;
+        } else {
+          await setDoc(doc(db, ...COMMITTEES_DOC_PATH), { items: committeesList });
         }
+      } catch (err) {
+        console.warn("Committees fallback:", err);
       }
       renderFormCommittees();
       renderCommitteesAdminList();
-    }
-
-    async function persistCommittees() {
-      localStorage.setItem(LOCAL_KEYS.COMMITTEES, JSON.stringify(committeesList));
-      if (db) {
-        try {
-          await setDoc(doc(db, ...COMMITTEES_DOC_PATH), { items: committeesList });
-        } catch (e) {
-          console.warn("Committees sync warning:", e);
-        }
-      }
     }
 
     function renderFormCommittees() {
@@ -913,12 +845,26 @@
         .map(
           (c) => `
           <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-stone-950 border border-stone-800 hover:border-[#c89d54]/50 text-xs font-bold text-stone-200 cursor-pointer">
-            <input type="checkbox" name="formCommittee" value="${escapeHtml(c)}" class="w-3.5 h-3.5 accent-[#c89d54]" />
+            <input type="checkbox" name="formCommittee" value="${escapeHtml(c)}" class="form-committee-checkbox w-3.5 h-3.5 accent-[#c89d54]" />
             <span>${escapeHtml(c)}</span>
           </label>
         `
         )
         .join("");
+
+      container.querySelectorAll(".form-committee-checkbox").forEach((cb) => {
+        cb.addEventListener("change", updateCommitteeRoleVisibility);
+      });
+      updateCommitteeRoleVisibility();
+    }
+
+    function updateCommitteeRoleVisibility() {
+      const anyChecked = document.querySelectorAll('input[name="formCommittee"]:checked').length > 0;
+      const roleBox = document.getElementById("committeeRoleBox");
+      roleBox.classList.toggle("hidden", !anyChecked);
+      if (!anyChecked) {
+        document.getElementById("committeeRoleInput").value = "";
+      }
     }
 
     function renderCommitteesAdminList() {
@@ -944,7 +890,7 @@
         btn.addEventListener("click", async () => {
           const i = Number(btn.dataset.idx);
           committeesList.splice(i, 1);
-          await persistCommittees();
+          await setDoc(doc(db, ...COMMITTEES_DOC_PATH), { items: committeesList });
           renderFormCommittees();
           renderCommitteesAdminList();
           showToast("تم تحديث قائمة اللجان", "info");
@@ -965,22 +911,14 @@
 
     taskCommittees.addEventListener("change", () => {
       document.getElementById("committeesFields").classList.toggle("hidden", !taskCommittees.checked);
+      if (!taskCommittees.checked) {
+        document.querySelectorAll('input[name="formCommittee"]').forEach((cb) => (cb.checked = false));
+        updateCommitteeRoleVisibility();
+      }
     });
 
     taskRawdaRole.addEventListener("change", () => {
       document.getElementById("rawdaRoleFields").classList.toggle("hidden", !taskRawdaRole.checked);
-    });
-
-    document.querySelectorAll(".role-example-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const input = document.getElementById("rawdaRoleInput");
-        const val = btn.dataset.roleExample;
-        if (!input.value.trim()) {
-          input.value = val;
-        } else if (!input.value.includes(val)) {
-          input.value = `${input.value.trim()}، ${val}`;
-        }
-      });
     });
 
     document.getElementById("uploadLogoInput").addEventListener("change", (e) => {
@@ -1010,23 +948,20 @@
           ctx.drawImage(img, 0, 0, w, h);
           const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.88);
 
-          localStorage.setItem(LOCAL_KEYS.LOGO, compressedDataUrl);
-          const brandImg = document.getElementById("brandLogoImg");
-          brandImg.src = compressedDataUrl;
-          brandImg.style.display = "block";
-          document.getElementById("defaultLogoSvg").style.display = "none";
-
-          if (db) {
-            try {
-              await setDoc(doc(db, ...LOGO_DOC_PATH), {
-                dataUrl: compressedDataUrl,
-                updatedAt: serverTimestamp()
-              });
-            } catch (err) {
-              console.warn("Logo Firestore save warning:", err);
-            }
+          try {
+            await setDoc(doc(db, ...LOGO_DOC_PATH), {
+              dataUrl: compressedDataUrl,
+              updatedAt: serverTimestamp()
+            });
+            const brandImg = document.getElementById("brandLogoImg");
+            brandImg.src = compressedDataUrl;
+            brandImg.style.display = "block";
+            document.getElementById("defaultLogoSvg").style.display = "none";
+            showToast("تم حفظ وتفعيل اللوجو الرسمي بنجاح!", "success");
+          } catch (err) {
+            console.error(err);
+            showToast("تعذر حفظ اللوجو في القاعدة.", "error");
           }
-          showToast("تم حفظ وتفعيل اللوجو الرسمي بنجاح!", "success");
         };
         img.src = event.target.result;
       };
@@ -1086,6 +1021,9 @@
       const selectedCommittees = taskCommittees.checked
         ? Array.from(document.querySelectorAll('input[name="formCommittee"]:checked')).map((el) => el.value)
         : [];
+      const committeeRole = (taskCommittees.checked && selectedCommittees.length > 0)
+        ? document.getElementById("committeeRoleInput").value.trim()
+        : "";
 
       const rawdaRole = taskRawdaRole.checked ? document.getElementById("rawdaRoleInput").value.trim() : "";
 
@@ -1113,38 +1051,32 @@
         return;
       }
 
+      if (taskCommittees.checked && selectedCommittees.length > 0 && !committeeRole) {
+        showToast("يرجى كتابة دورك في اللجنة المختارة.", "error");
+        return;
+      }
+
       const submitBtn = document.getElementById("submitBtn");
       const submitBtnText = document.getElementById("submitBtnText");
       submitBtn.disabled = true;
-      submitBtnText.textContent = "جاري الحفظ...";
-
-      const clientIso = new Date().toISOString();
-      const newRecordPayload = {
-        fullName,
-        kunya,
-        phone,
-        address,
-        category: selectedCategory,
-        studyOrWork,
-        halaqaName,
-        ustadhName,
-        committees: selectedCommittees,
-        rawdaRole,
-        createdAtClient: clientIso
-      };
+      submitBtnText.textContent = "جاري الحفظ في القاعدة...";
 
       try {
-        let savedId = "local_" + Date.now();
-        if (db) {
-          const docRef = await addDoc(collection(db, MEMBERS_COLLECTION), {
-            ...newRecordPayload,
-            createdAt: serverTimestamp()
-          });
-          savedId = docRef.id;
-        }
-        const currentLocal = getLocalMembers();
-        currentLocal.unshift({ id: savedId, ...newRecordPayload });
-        saveLocalMembers(currentLocal);
+        await addDoc(collection(db, MEMBERS_COLLECTION), {
+          fullName,
+          kunya,
+          phone,
+          address,
+          category: selectedCategory,
+          studyOrWork,
+          halaqaName,
+          ustadhName,
+          committees: selectedCommittees,
+          committeeRole,
+          rawdaRole,
+          createdAt: serverTimestamp(),
+          createdAtClient: new Date().toISOString()
+        });
 
         registrationForm.classList.add("hidden");
         document.getElementById("successWelcomeMsg").textContent =
@@ -1152,15 +1084,8 @@
         document.getElementById("successState").classList.remove("hidden");
         showToast("تم إرسال وتسجيل البيانات بنجاح!", "success");
       } catch (error) {
-        console.error("Save Error:", error);
-        const currentLocal = getLocalMembers();
-        currentLocal.unshift({ id: "local_" + Date.now(), ...newRecordPayload });
-        saveLocalMembers(currentLocal);
-        registrationForm.classList.add("hidden");
-        document.getElementById("successWelcomeMsg").textContent =
-          `حياك الله يا ${kunya} (${fullName})، تم حفظ بياناتك محلياً في المعاينة.`;
-        document.getElementById("successState").classList.remove("hidden");
-        showToast("تم الحفظ محلياً في المعاينة (تحقق من صلاحيات Firestore).", "info");
+        console.error("Firestore Save Error:", error);
+        showToast("تعذر الحفظ، تأكد من اتصال الإنترنت وصلاحيات Firestore.", "error");
       } finally {
         submitBtn.disabled = false;
         submitBtnText.textContent = "إرسال البيانات";
@@ -1175,23 +1100,26 @@
       document.getElementById("halaqaFields").classList.add("hidden");
       document.getElementById("halaqaFields").classList.remove("grid");
       document.getElementById("committeesFields").classList.add("hidden");
+      document.getElementById("committeeRoleBox").classList.add("hidden");
       document.getElementById("rawdaRoleFields").classList.add("hidden");
       document.getElementById("successState").classList.add("hidden");
       registrationForm.classList.remove("hidden");
     });
 
     async function getAdminPassword() {
-      const localPass = localStorage.getItem(LOCAL_KEYS.PASS);
-      if (localPass) return localPass;
-      if (!db) return DEFAULT_ADMIN_PASSWORD;
       try {
         const docRef = doc(db, ...SETTINGS_DOC_PATH);
         const snap = await getDoc(docRef);
         if (snap.exists() && snap.data().password) {
           return String(snap.data().password);
+        } else {
+          await setDoc(docRef, {
+            password: DEFAULT_ADMIN_PASSWORD,
+            updatedAt: serverTimestamp()
+          });
+          return DEFAULT_ADMIN_PASSWORD;
         }
-        return DEFAULT_ADMIN_PASSWORD;
-      } catch {
+      } catch (err) {
         return DEFAULT_ADMIN_PASSWORD;
       }
     }
@@ -1261,7 +1189,7 @@
       if (!name) return;
       if (!committeesList.includes(name)) {
         committeesList.push(name);
-        await persistCommittees();
+        await setDoc(doc(db, ...COMMITTEES_DOC_PATH), { items: committeesList });
         renderFormCommittees();
         renderCommitteesAdminList();
         showToast("تمت إضافة اللجنة بنجاح", "success");
@@ -1297,16 +1225,13 @@
       saveBtn.textContent = "جاري التحديث...";
 
       try {
-        localStorage.setItem(LOCAL_KEYS.PASS, newPass);
-        if (db) {
-          await setDoc(doc(db, ...SETTINGS_DOC_PATH), {
-            password: newPass,
-            updatedAt: serverTimestamp()
-          });
-        }
+        await setDoc(doc(db, ...SETTINGS_DOC_PATH), {
+          password: newPass,
+          updatedAt: serverTimestamp()
+        });
         changePassModal.classList.add("hidden");
         showToast("تم تغيير كلمة مرور الأدمن بنجاح!", "success");
-      } catch {
+      } catch (err) {
         showToast("حدث خطأ أثناء حفظ كلمة المرور الجديدة.", "error");
       } finally {
         saveBtn.disabled = false;
@@ -1314,58 +1239,55 @@
       }
     });
 
-    function normalizeRecord(id, data) {
-      let dateObj = null;
-      if (data.createdAt && typeof data.createdAt.toDate === "function") {
-        dateObj = data.createdAt.toDate();
-      } else if (data.createdAtClient) {
-        dateObj = new Date(data.createdAtClient);
-      }
-      return {
-        id,
-        fullName: data.fullName || "",
-        kunya: data.kunya || "",
-        phone: data.phone || "",
-        address: data.address || "",
-        category: data.category || "غير محدد",
-        studyOrWork: data.studyOrWork || "",
-        halaqaName: data.halaqaName || "",
-        ustadhName: data.ustadhName || "",
-        committees: Array.isArray(data.committees) ? data.committees : [],
-        rawdaRole: data.rawdaRole || "",
-        dateObj
-      };
-    }
-
     async function loadAllMembers() {
       const tbody = document.getElementById("membersTableBody");
       tbody.innerHTML = `
         <tr>
           <td colspan="11" class="py-10 text-center text-stone-400">
             <i class="fa-solid fa-spinner fa-spin text-[#c89d54] text-xl ml-2"></i>
-            جاري تحميل البيانات...
+            جاري تحميل البيانات من Firebase...
           </td>
         </tr>`;
 
-      const localList = getLocalMembers().map((m) => normalizeRecord(m.id, m));
-      let mergedMap = new Map();
-      localList.forEach((m) => mergedMap.set(m.id, m));
+      try {
+        const q = query(collection(db, MEMBERS_COLLECTION), orderBy("createdAt", "desc"));
+        const snapshot = await getDocs(q);
+        allMembers = snapshot.docs.map((d) => {
+          const data = d.data();
+          let dateObj = null;
+          if (data.createdAt && typeof data.createdAt.toDate === "function") {
+            dateObj = data.createdAt.toDate();
+          } else if (data.createdAtClient) {
+            dateObj = new Date(data.createdAtClient);
+          }
+          return {
+            id: d.id,
+            fullName: data.fullName || "",
+            kunya: data.kunya || "",
+            phone: data.phone || "",
+            address: data.address || "",
+            category: data.category || "غير محدد",
+            studyOrWork: data.studyOrWork || "",
+            halaqaName: data.halaqaName || "",
+            ustadhName: data.ustadhName || "",
+            committees: Array.isArray(data.committees) ? data.committees : [],
+            committeeRole: data.committeeRole || "",
+            rawdaRole: data.rawdaRole || "",
+            dateObj
+          };
+        });
 
-      if (db) {
-        try {
-          const q = query(collection(db, MEMBERS_COLLECTION), orderBy("createdAt", "desc"));
-          const snapshot = await getDocs(q);
-          snapshot.docs.forEach((d) => {
-            mergedMap.set(d.id, normalizeRecord(d.id, d.data()));
-          });
-        } catch (error) {
-          console.warn("Firestore read warning, showing local records:", error);
-        }
+        updateKPIsAndCharts();
+        applyFilters();
+      } catch (error) {
+        console.error("Load Members Error:", error);
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="11" class="py-10 text-center text-rose-400 font-bold">
+              تعذر جلب البيانات! تأكد من صلاحيات Firestore Rules.
+            </td>
+          </tr>`;
       }
-
-      allMembers = Array.from(mergedMap.values());
-      updateKPIsAndCharts();
-      applyFilters();
     }
 
     document.getElementById("refreshDataBtn").addEventListener("click", () => {
@@ -1499,6 +1421,7 @@
           m.halaqaName.toLowerCase().includes(term) ||
           m.ustadhName.toLowerCase().includes(term) ||
           committeesStr.toLowerCase().includes(term) ||
+          m.committeeRole.toLowerCase().includes(term) ||
           m.rawdaRole.toLowerCase().includes(term);
         return matchesCat && matchesSearch;
       });
@@ -1508,7 +1431,7 @@
     }
 
     function formatArabicDate(dateObj) {
-      if (!dateObj || isNaN(dateObj.getTime())) return "—";
+      if (!dateObj) return "—";
       return dateObj.toLocaleDateString("ar-EG", {
         year: "numeric",
         month: "short",
@@ -1539,7 +1462,7 @@
           const cleanPhone = m.phone.replace(/\D/g, "");
           const waPhone = cleanPhone.startsWith("0") ? "963" + cleanPhone.slice(1) : cleanPhone;
           const committeesBadges = m.committees.length
-            ? m.committees.map((c) => `<span class="inline-block text-[11px] px-2 py-0.5 rounded-md bg-[#c89d54]/15 text-[#f3d79b] border border-[#c89d54]/30 ml-1 mb-1">${escapeHtml(c)}</span>`).join("")
+            ? `<div>${m.committees.map((c) => `<span class="inline-block text-[11px] px-2 py-0.5 rounded-md bg-[#c89d54]/15 text-[#f3d79b] border border-[#c89d54]/30 ml-1 mb-1">${escapeHtml(c)}</span>`).join("")}</div>${m.committeeRole ? `<div class="text-[11px] text-stone-300 mt-0.5">الدور: <span class="text-[#e5c17b] font-bold">${escapeHtml(m.committeeRole)}</span></div>` : ""}`
             : `<span class="text-stone-500">—</span>`;
 
           return `
@@ -1620,6 +1543,7 @@
       document.getElementById("editStudyOrWork").value = member.studyOrWork;
       document.getElementById("editHalaqaName").value = member.halaqaName;
       document.getElementById("editUstadhName").value = member.ustadhName;
+      document.getElementById("editCommitteeRole").value = member.committeeRole || "";
       document.getElementById("editRawdaRole").value = member.rawdaRole;
 
       const editCommitteesContainer = document.getElementById("editCommitteesCheckboxList");
@@ -1657,15 +1581,13 @@
         halaqaName: document.getElementById("editHalaqaName").value.trim(),
         ustadhName: document.getElementById("editUstadhName").value.trim(),
         committees: Array.from(document.querySelectorAll('input[name="editCommittee"]:checked')).map((el) => el.value),
+        committeeRole: document.getElementById("editCommitteeRole").value.trim(),
         rawdaRole: document.getElementById("editRawdaRole").value.trim()
       };
 
       try {
-        if (db && !String(id).startsWith("local_")) {
-          await updateDoc(doc(db, MEMBERS_COLLECTION, id), updatedData);
-        }
+        await updateDoc(doc(db, MEMBERS_COLLECTION, id), updatedData);
         allMembers = allMembers.map((m) => (m.id === id ? { ...m, ...updatedData } : m));
-        saveLocalMembers(allMembers);
         updateKPIsAndCharts();
         applyFilters();
         editMemberModal.classList.add("hidden");
@@ -1699,16 +1621,13 @@
       btn.textContent = "جاري الحذف...";
 
       try {
-        if (db && !String(pendingDeleteId).startsWith("local_")) {
-          await deleteDoc(doc(db, MEMBERS_COLLECTION, pendingDeleteId));
-        }
+        await deleteDoc(doc(db, MEMBERS_COLLECTION, pendingDeleteId));
         allMembers = allMembers.filter((m) => m.id !== pendingDeleteId);
-        saveLocalMembers(allMembers);
         updateKPIsAndCharts();
         applyFilters();
         showToast("تم حذف السجل بنجاح", "success");
-      } catch {
-        showToast("فشل حذف السجل.", "error");
+      } catch (err) {
+        showToast("فشل حذف السجل من القاعدة.", "error");
       } finally {
         btn.disabled = false;
         btn.textContent = "نعم، احذف";
@@ -1733,6 +1652,7 @@
         "الدراسة أو العمل": m.studyOrWork,
         "حلقته وأستاذه": formatHalaqaText(m),
         "اللجان المساعد فيها": m.committees.join("، "),
+        "دوره في اللجنة": m.committeeRole,
         "دوره في مسجد الروضة": m.rawdaRole,
         "تاريخ التسجيل": formatArabicDate(m.dateObj)
       }));
@@ -1741,7 +1661,7 @@
       worksheet["!cols"] = [
         { wch: 7 }, { wch: 22 }, { wch: 18 }, { wch: 16 },
         { wch: 28 }, { wch: 14 }, { wch: 28 }, { wch: 26 },
-        { wch: 28 }, { wch: 24 }, { wch: 16 }
+        { wch: 28 }, { wch: 24 }, { wch: 24 }, { wch: 16 }
       ];
 
       const workbook = XLSX.utils.book_new();
@@ -1780,7 +1700,7 @@
             <td style="padding: 8px;">${escapeHtml(m.address)}</td>
             <td style="padding: 8px;">(${escapeHtml(m.category)}) ${escapeHtml(m.studyOrWork)}</td>
             <td style="padding: 8px;">${escapeHtml(formatHalaqaText(m))}</td>
-            <td style="padding: 8px;">${escapeHtml(m.committees.join("، ") || "—")}</td>
+            <td style="padding: 8px;">${escapeHtml(m.committees.join("، ") || "—")} ${m.committeeRole ? `(${escapeHtml(m.committeeRole)})` : ""}</td>
             <td style="padding: 8px;">${escapeHtml(m.rawdaRole || "—")}</td>
             <td style="padding: 8px; font-size: 11px; color: #475569;">${formatArabicDate(m.dateObj)}</td>
           </tr>
@@ -1832,7 +1752,7 @@
       try {
         await html2pdf().set(opt).from(wrapper).save();
         showToast("تم تحميل ملف PDF بنجاح!", "success");
-      } catch {
+      } catch (err) {
         showToast("حدث خطأ أثناء إنشاء ملف PDF.", "error");
       }
     });
